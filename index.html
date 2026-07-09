@@ -3,284 +3,231 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jignasu — Vedam Club | SSSIHL</title>
+<title>Jignasu — Vedam Adhyayanam</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Tiro+Devanagari+Sanskrit&family=Mukta:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Tiro+Devanagari+Sanskrit&family=Cinzel:wght@500;600&family=Mukta:wght@400;500;600;700&display=swap');
 
 :root{
-  --saffron: #E4661B;
-  --saffron-deep: #B8460E;
-  --gold: #D4A937;
-  --gold-soft: #F0D48A;
-  --indigo: #1B1E4A;
-  --indigo-deep: #10122E;
-  --cream: #FBF4E6;
-  --cream-2: #F5E9D0;
-  --ink: #2A2216;
-  --maroon: #6E1F2B;
+  --turmeric: #C77A1E;
+  --turmeric-deep: #9C5A10;
+  --vermillion: #A3311A;
+  --brass: #B8860B;
+  --brass-light: #E4C578;
+  --sandal: #EFE4C8;
+  --parchment: #F7F0DC;
+  --parchment-deep: #EFE3C2;
+  --ink: #362A1C;
+  --ink-soft: #5A4A34;
+  --manuscript-red: #7A2018;
+  --deep: #241A10;
 }
 
 *{box-sizing:border-box; margin:0; padding:0;}
 
 body{
   font-family:'Mukta', sans-serif;
-  background: var(--cream);
+  background: var(--parchment);
   color: var(--ink);
-  overflow-x:hidden;
 }
 
-::selection{ background: var(--gold-soft); }
+::selection{ background: var(--brass-light); }
 
-h1,h2,h3,.serif{ font-family:'Cormorant Garamond', serif; }
+h1,h2,h3{ font-family:'Cinzel', serif; }
+.devanagari{ font-family:'Tiro Devanagari Sanskrit', serif; white-space:pre-line; line-height:2; }
 
-.devanagari{ font-family:'Tiro Devanagari Sanskrit', serif; white-space:pre-line; line-height:1.9; }
-
-/* ---------- Ambient background ---------- */
-.diya-bg{
+/* ---------- Texture backdrop ---------- */
+.paper-bg{
   position:fixed; inset:0; z-index:-2;
-  background:
-    radial-gradient(ellipse at 15% 10%, rgba(228,102,27,0.10), transparent 45%),
-    radial-gradient(ellipse at 85% 20%, rgba(212,169,55,0.12), transparent 40%),
-    radial-gradient(ellipse at 50% 90%, rgba(27,30,74,0.08), transparent 50%),
-    var(--cream);
+  background: var(--parchment);
+  background-image:
+    radial-gradient(circle at 10% 8%, rgba(184,134,11,0.08), transparent 40%),
+    radial-gradient(circle at 92% 15%, rgba(163,49,26,0.06), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(199,122,30,0.06), transparent 45%);
 }
-.diya-bg::before{
+.paper-bg::after{
   content:"";
-  position:absolute; inset:0;
-  background-image: repeating-linear-gradient(45deg, rgba(212,169,55,0.035) 0px, rgba(212,169,55,0.035) 1px, transparent 1px, transparent 26px);
+  position:absolute; inset:0; opacity:0.5;
+  background-image: repeating-linear-gradient(0deg, rgba(90,74,52,0.025) 0px, transparent 1px, transparent 3px),
+                     repeating-linear-gradient(90deg, rgba(90,74,52,0.02) 0px, transparent 1px, transparent 3px);
 }
 
-/* ---------- Header ---------- */
+/* ---------- Ornamental divider ---------- */
+.ornament{ display:flex; align-items:center; justify-content:center; gap:14px; margin: 18px 0; }
+.ornament .line{ height:1px; width:70px; background: linear-gradient(90deg, transparent, var(--brass), transparent); }
+.ornament .mark{ font-size:1.1rem; color: var(--brass); }
+
+/* ---------- Header (manuscript frame, no gradient-text hero) ---------- */
 header{
   position:relative;
-  min-height:74vh;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding: 54px 20px 40px;
   text-align:center;
+  background: var(--deep);
   overflow:hidden;
-  background: var(--indigo-deep);
-  padding: 40px 20px;
+  border-bottom: 6px double var(--brass);
 }
-.hero-frame{
-  position:absolute; inset:0;
-  background: linear-gradient(180deg, rgba(16,18,46,0.55) 0%, rgba(16,18,46,0.80) 55%, var(--indigo-deep) 100%);
-  z-index:2;
-}
-.hero-slides{ position:absolute; inset:0; z-index:1; }
+.hero-slides{ position:absolute; inset:0; z-index:0; }
 .hero-slides img{
-  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-  object-position: center 20%;
-  opacity:0; transition: opacity 2.2s ease-in-out;
-  filter: saturate(1.05) contrast(1.02);
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position: center 18%;
+  opacity:0; transition: opacity 2.4s ease-in-out; filter: sepia(0.18) saturate(1.05);
 }
-.hero-slides img.active{ opacity:0.62; }
+.hero-slides img.active{ opacity:0.34; }
+.hero-veil{ position:absolute; inset:0; background: linear-gradient(180deg, rgba(24,17,10,0.55), rgba(24,17,10,0.86) 60%, var(--deep) 100%); z-index:1; }
 
-.hero-content{ position:relative; z-index:3; color:var(--cream); max-width:880px; }
-.hero-eyebrow{
-  font-family:'Mukta'; letter-spacing:0.35em; text-transform:uppercase;
-  font-size:0.72rem; color: var(--gold-soft); margin-bottom:18px; font-weight:600;
+.hero-inner{ position:relative; z-index:2; max-width:760px; margin:0 auto; }
+.hero-frame-border{ border: 1px solid rgba(228,197,120,0.45); padding: 36px 24px; }
+.om-mark{ font-size: 1.8rem; color: var(--brass-light); display:block; margin-bottom: 6px; }
+.hero-inner .kicker{ font-family:'Cinzel'; font-size:0.68rem; letter-spacing:0.32em; text-transform:uppercase; color: var(--brass-light); margin-bottom: 14px; }
+.hero-inner h1{
+  font-size: clamp(2.3rem, 5vw, 3.4rem); font-weight:600; color: var(--sandal);
+  letter-spacing: 0.03em;
 }
-.om-mark{
-  font-size:2.6rem; color:var(--gold); margin-bottom:10px; display:block;
-  text-shadow: 0 0 22px rgba(212,169,55,0.55);
-}
-.hero-content h1{
-  font-size: clamp(2.6rem, 6vw, 4.6rem);
-  font-weight:600;
-  line-height:1.08;
-  background: linear-gradient(180deg, #fff5df 0%, var(--gold-soft) 55%, var(--gold) 100%);
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-}
-.hero-content .sub{
-  margin-top:16px; font-size: clamp(1.05rem, 2vw, 1.35rem);
-  font-style:italic; color: #EADFC4; font-weight:500;
-}
-.hero-tagline{
-  margin-top:26px; font-size:0.98rem; color:#C9C3E0; max-width:620px; margin-left:auto; margin-right:auto;
-  line-height:1.7;
-}
-.hero-divider{
-  margin: 30px auto 0; width:120px; height:2px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-}
-.hero-meta{
-  margin-top:26px; display:flex; gap:14px; flex-wrap:wrap; justify-content:center;
-}
+.hero-inner .sanskrit-name{ font-family:'Tiro Devanagari Sanskrit', serif; font-size: clamp(1.6rem, 3.4vw, 2.2rem); color: var(--brass-light); margin-top:4px; }
+.hero-inner .sub{ font-family:'Cormorant Garamond'; font-style:italic; font-size:1.15rem; color:#D8C9A3; margin-top:14px; }
+.hero-inner .desc{ margin-top:18px; font-size:0.92rem; line-height:1.75; color:#BBAA85; max-width:560px; margin-left:auto; margin-right:auto; }
+.hero-meta{ margin-top: 26px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
 .chip{
-  border:1px solid rgba(212,169,55,0.5); color:var(--gold-soft);
-  padding:7px 16px; border-radius:999px; font-size:0.82rem; letter-spacing:0.03em;
-  background: rgba(255,255,255,0.03);
+  border:1px solid rgba(228,197,120,0.4); color:var(--brass-light);
+  padding:6px 15px; font-size:0.78rem; letter-spacing:0.02em; font-family:'Mukta';
 }
 
 /* ---------- Nav ---------- */
 nav{
   position: sticky; top:0; z-index:50;
-  background: rgba(251,244,230,0.92); backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(212,169,55,0.4);
+  background: var(--parchment-deep);
+  border-bottom: 2px solid var(--brass);
+  box-shadow: 0 2px 10px rgba(90,74,52,0.08);
 }
 .nav-inner{
-  max-width:1180px; margin:0 auto; padding:14px 24px;
-  display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  max-width:1180px; margin:0 auto; padding:12px 24px;
+  display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;
 }
-.brand{ display:flex; align-items:center; gap:10px; font-family:'Cormorant Garamond'; font-weight:700; font-size:1.3rem; color:var(--maroon); }
-.brand-mark{ width:30px; height:30px; border-radius:50%; background: conic-gradient(from 220deg, var(--saffron), var(--gold), var(--saffron-deep)); display:flex; align-items:center; justify-content:center; color:#fff; font-size:0.85rem; font-weight:700; }
-.class-tabs{ display:flex; gap:6px; flex-wrap:wrap; }
+.brand{ display:flex; align-items:baseline; gap:10px; font-family:'Cinzel'; font-weight:600; font-size:1.05rem; color:var(--manuscript-red); letter-spacing:0.04em; }
+.brand .dev{ font-family:'Tiro Devanagari Sanskrit'; font-size:1.3rem; color: var(--turmeric-deep); }
+.class-tabs{ display:flex; gap:4px; flex-wrap:wrap; }
 .class-tab{
-  font-family:'Mukta'; font-weight:600; font-size:0.86rem;
-  padding:8px 16px; border-radius:999px; cursor:pointer;
-  border:1px solid rgba(110,31,43,0.25); color:var(--maroon); background:transparent;
-  transition: all 0.25s ease;
+  font-family:'Cinzel'; font-weight:600; font-size:0.72rem; letter-spacing:0.05em;
+  padding:8px 15px; cursor:pointer;
+  border:1px solid rgba(122,32,24,0.25); color:var(--manuscript-red); background:transparent;
+  transition: all 0.2s ease;
 }
-.class-tab:hover{ background: rgba(228,102,27,0.08); }
-.class-tab.active{ background: linear-gradient(135deg, var(--saffron), var(--saffron-deep)); color:#fff; border-color:transparent; box-shadow:0 4px 14px rgba(228,102,27,0.35); }
+.class-tab:hover{ background: rgba(199,122,30,0.08); }
+.class-tab.active{ background: var(--manuscript-red); color: var(--sandal); border-color: var(--manuscript-red); }
 
-/* ---------- Sections ---------- */
-main{ max-width:1180px; margin:0 auto; padding: 50px 24px 100px; }
+/* ---------- Main ---------- */
+main{ max-width:1100px; margin:0 auto; padding: 46px 22px 90px; }
 
-.section-label{
-  font-size:0.78rem; letter-spacing:0.3em; text-transform:uppercase;
-  color: var(--saffron-deep); font-weight:700; margin-bottom:10px; display:block;
-}
-.section-title{ font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight:600; color:var(--indigo); margin-bottom:8px; }
-.section-desc{ color:#5a4f3d; max-width:720px; line-height:1.6; margin-bottom:34px; }
+.section-label{ font-family:'Cinzel'; font-size:0.68rem; letter-spacing:0.3em; text-transform:uppercase; color: var(--turmeric-deep); font-weight:600; }
+.section-title{ font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight:600; color: var(--manuscript-red); margin: 6px 0 6px; }
+.section-desc{ color:var(--ink-soft); max-width:680px; line-height:1.7; font-size:0.96rem; }
 
-/* class panel */
 .class-panel{ display:none; }
-.class-panel.active{ display:block; animation: fadeIn 0.45s ease; }
-@keyframes fadeIn{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+.class-panel.active{ display:block; }
 
-.class-header{
-  display:flex; align-items:baseline; gap:14px; margin-bottom:6px; flex-wrap:wrap;
-}
-.class-header h2{ color:var(--maroon); font-size:2.2rem; }
-.class-header .full{ color:#8a7a5c; font-style:italic; font-size:1.05rem; }
+.class-header{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:4px; }
+.class-header h2{ color:var(--manuscript-red); font-size:1.9rem; }
+.class-header .full{ font-family:'Cormorant Garamond'; color:var(--ink-soft); font-style:italic; font-size:1.05rem; }
+.mantra-list-count{ color:var(--ink-soft); font-size:0.87rem; margin: 6px 0 26px; }
 
-.mantra-list-count{ color:#8a7a5c; font-size:0.9rem; margin-bottom:28px; }
-
-/* mantra card */
+/* mantra card - manuscript panel look */
 .mantra-card{
   position:relative;
-  background: linear-gradient(180deg, #fff 0%, var(--cream-2) 100%);
-  border:1px solid rgba(212,169,55,0.4);
-  border-radius:18px; padding:28px 30px; margin-bottom:26px;
-  box-shadow: 0 6px 24px rgba(110,31,43,0.06);
-  overflow:hidden;
+  background: var(--parchment-deep);
+  border: 1px solid rgba(184,134,11,0.35);
+  padding: 0; margin-bottom:22px;
 }
 .mantra-card::before{
-  content:""; position:absolute; left:0; top:0; bottom:0; width:5px;
-  background: linear-gradient(180deg, var(--saffron), var(--indigo));
+  content:""; position:absolute; inset:6px; border:1px solid rgba(184,134,11,0.2); pointer-events:none;
 }
 .mantra-card-head{
   display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;
-  cursor:pointer;
+  cursor:pointer; padding: 22px 26px;
 }
-.mantra-name{ font-size:1.5rem; font-weight:600; color:var(--indigo); }
-.mantra-subtitle{ font-size:0.92rem; color:var(--saffron-deep); font-style:italic; margin-top:2px; }
-.mantra-tags{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
-.tag{
-  font-size:0.72rem; padding:4px 10px; border-radius:999px; font-weight:600;
-  background: rgba(27,30,74,0.06); color: var(--indigo);
-}
-.tag.classes{ background: rgba(228,102,27,0.1); color:var(--saffron-deep); }
-.expand-btn{
-  flex-shrink:0; width:34px; height:34px; border-radius:50%;
-  border:1px solid rgba(110,31,43,0.3); background:#fff; color:var(--maroon);
-  display:flex; align-items:center; justify-content:center; font-size:1.1rem;
-  transition: transform 0.3s ease;
-}
-.mantra-card.open .expand-btn{ transform: rotate(45deg); }
+.mantra-name{ font-family:'Cinzel'; font-size:1.24rem; font-weight:600; color:var(--manuscript-red); letter-spacing:0.01em; }
+.mantra-subtitle{ font-family:'Cormorant Garamond'; font-size:1rem; font-style:italic; color:var(--turmeric-deep); margin-top:3px; }
+.mantra-tags{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.tag{ font-size:0.7rem; padding:3px 10px; font-family:'Mukta'; font-weight:600; border:1px solid rgba(90,74,52,0.25); color:var(--ink-soft); }
+.tag.classes{ border-color: rgba(163,49,26,0.35); color:var(--vermillion); }
+.expand-mark{ flex-shrink:0; font-family:'Cinzel'; font-size:1.3rem; color:var(--manuscript-red); width:26px; text-align:center; transition: transform 0.3s ease; }
+.mantra-card.open .expand-mark{ transform: rotate(45deg); }
 
 .mantra-body{ max-height:0; overflow:hidden; transition: max-height 0.5s ease; }
-.mantra-card.open .mantra-body{ max-height:4000px; }
-.mantra-body-inner{ padding-top:22px; }
+.mantra-card.open .mantra-body{ max-height:5000px; }
+.mantra-body-inner{ padding: 0 26px 26px; }
 
-.mantra-intro{ color:#5a4f3d; line-height:1.7; margin-bottom:22px; font-size:0.98rem; }
+.mantra-intro{ color:var(--ink-soft); line-height:1.75; margin-bottom:20px; font-size:0.95rem; padding-top:4px; border-top:1px solid rgba(184,134,11,0.25); padding-top:16px; }
 
 .verse{
-  background: rgba(255,255,255,0.6); border:1px solid rgba(212,169,55,0.3);
-  border-radius:12px; padding:20px 22px; margin-bottom:16px;
+  background: var(--sandal); border-left: 3px solid var(--brass);
+  padding: 18px 22px; margin-bottom:14px;
 }
-.verse-dev{
-  font-size:1.28rem; color: var(--maroon); margin-bottom:12px;
-}
-.verse-translit{
-  font-style:italic; color:#7a6a4a; font-size:0.92rem; margin-bottom:12px; line-height:1.7; white-space:pre-line;
-}
-.verse-meaning{ font-size:0.95rem; color:var(--ink); line-height:1.65; padding-top:10px; border-top:1px dashed rgba(110,31,43,0.2); }
-.verse-meaning::before{ content:"⟶ "; color:var(--saffron-deep); font-weight:700; }
+.verse-dev{ font-size:1.2rem; color: var(--manuscript-red); margin-bottom:10px; }
+.verse-translit{ font-family:'Cormorant Garamond'; font-style:italic; color:var(--ink-soft); font-size:0.96rem; margin-bottom:10px; line-height:1.7; white-space:pre-line; }
+.verse-meaning{ font-size:0.93rem; color:var(--ink); line-height:1.65; padding-top:10px; border-top:1px dotted rgba(90,74,52,0.35); }
+.verse-meaning .lbl{ font-family:'Cinzel'; font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--turmeric-deep); display:block; margin-bottom:4px; }
 
-.mantra-note{
-  margin-top:16px; padding:14px 18px; background: rgba(27,30,74,0.05);
-  border-left:3px solid var(--indigo); border-radius:8px; font-size:0.88rem; color:#3a3560; line-height:1.6;
-}
-.mantra-sai{
-  margin-top:14px; padding:14px 18px; background: rgba(228,102,27,0.06);
-  border-left:3px solid var(--saffron); border-radius:8px; font-size:0.88rem; color:#6b3312; line-height:1.6; font-style:italic;
-}
-.mantra-source{ font-size:0.8rem; color:#a08c5f; margin-top:14px; }
+.mantra-note{ margin-top:14px; padding:14px 18px; background: rgba(122,32,24,0.05); border-left:3px solid var(--vermillion); font-size:0.86rem; color:var(--ink-soft); line-height:1.6; }
+.mantra-sai{ margin-top:12px; padding:14px 18px; background: rgba(184,134,11,0.08); border-left:3px solid var(--brass); font-size:0.86rem; color:var(--ink-soft); line-height:1.6; font-family:'Cormorant Garamond'; font-style:italic; font-size:0.96rem; }
+.mantra-source{ font-size:0.78rem; color:#8B7A5A; margin-top:14px; font-style:italic; }
 
-/* ---------- Quotes section ---------- */
-.quotes-section{
-  background: var(--indigo-deep);
-  border-radius:24px; padding:50px 40px; margin-top:60px; position:relative; overflow:hidden;
+/* Kshama Prarthana box */
+.kshama-box{
+  margin-top:50px; padding: 32px; background: var(--deep); color: var(--sandal);
+  border: 4px double var(--brass);
 }
-.quotes-section::before{
-  content:""; position:absolute; inset:0;
-  background: radial-gradient(circle at 20% 20%, rgba(228,102,27,0.12), transparent 45%), radial-gradient(circle at 80% 80%, rgba(212,169,55,0.1), transparent 45%);
-}
-.quotes-section .section-label{ color: var(--gold-soft); }
-.quotes-section .section-title{ color:#fff; }
-.quotes-section .section-desc{ color:#B8B4D6; }
-.quote-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:20px; position:relative; z-index:1; }
-.quote-card{
-  background: rgba(255,255,255,0.05); border:1px solid rgba(212,169,55,0.25);
-  border-radius:16px; padding:24px; backdrop-filter: blur(4px);
-}
-.quote-card .qmark{ font-family:'Cormorant Garamond'; font-size:2.4rem; color:var(--gold); line-height:0.5; display:block; margin-bottom:10px;}
-.quote-text{ color:#EFE9F5; font-size:0.98rem; line-height:1.65; font-style:italic; margin-bottom:14px; font-family:'Cormorant Garamond'; }
-.quote-source{ font-size:0.78rem; color:var(--gold-soft); }
-.quote-source a{ color:var(--gold-soft); text-decoration:none; border-bottom:1px dotted var(--gold-soft); }
-.quote-source a:hover{ color:#fff; }
+.kshama-box h3{ color: var(--brass-light); font-size:1.3rem; margin-bottom:4px; }
+.kshama-box .sub{ font-family:'Cormorant Garamond'; font-style:italic; color:#C9B98C; margin-bottom:20px; font-size:0.95rem; }
+.kshama-verse{ margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid rgba(228,197,120,0.2); }
+.kshama-verse:last-child{ border-bottom:none; }
+.kshama-verse .verse-dev{ color: var(--brass-light); }
+.kshama-verse .verse-translit{ color:#C9B98C; }
+.kshama-verse .verse-meaning{ color:#D8C9A3; border-top-color: rgba(228,197,120,0.25); }
+.kshama-verse .verse-meaning .lbl{ color: var(--brass-light); }
 
-/* ---------- Gallery strip ---------- */
-.gallery-strip{ margin-top:60px; }
-.gallery-track{ display:flex; gap:16px; overflow-x:auto; padding-bottom:14px; scroll-snap-type:x mandatory;}
-.gallery-track::-webkit-scrollbar{height:6px;}
-.gallery-track::-webkit-scrollbar-thumb{ background: var(--gold); border-radius:4px;}
-.gallery-item{
-  flex:0 0 auto; width:220px; height:280px; border-radius:16px; overflow:hidden;
-  scroll-snap-align:start; position:relative; border:2px solid var(--gold-soft);
-  box-shadow:0 8px 22px rgba(110,31,43,0.15);
-}
-.gallery-item img{ width:100%; height:100%; object-fit:cover; }
+/* Quotes */
+.quotes-section{ margin-top:54px; padding: 46px 6px 10px; border-top: 3px double var(--brass); }
+.quote-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:18px; margin-top:26px; }
+.quote-card{ background: var(--parchment-deep); border:1px solid rgba(184,134,11,0.3); padding: 24px; }
+.quote-card .qmark{ font-family:'Cormorant Garamond'; font-size:2.2rem; color:var(--brass); line-height:0.4; display:block; margin-bottom:10px; }
+.quote-text{ font-family:'Cormorant Garamond'; font-style:italic; color:var(--ink); font-size:1.02rem; line-height:1.65; margin-bottom:14px; }
+.quote-source{ font-size:0.76rem; color:var(--ink-soft); }
+.quote-source a{ color:var(--vermillion); text-decoration:none; border-bottom:1px dotted var(--vermillion); }
 
-/* ---------- Footer / logistics ---------- */
-footer{
-  background: linear-gradient(180deg, var(--indigo) 0%, var(--indigo-deep) 100%);
-  color:#D8D4EC; padding: 60px 24px 40px; margin-top:70px;
-}
-.footer-inner{ max-width:1180px; margin:0 auto; }
-.footer-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:36px; margin-bottom:40px;}
-.footer-col h3{ color:var(--gold-soft); font-size:1.15rem; margin-bottom:14px; }
-.footer-col p, .footer-col li{ font-size:0.9rem; line-height:1.75; color:#B8B4D6; }
-.footer-col ul{ list-style:none; }
-.footer-col a{ color:var(--gold-soft); text-decoration:none; }
-.footer-col a:hover{ text-decoration:underline; }
-.footer-schedule{ display:flex; gap:10px; align-items:center; margin-bottom:8px;}
-.footer-schedule .dot{ width:7px; height:7px; border-radius:50%; background:var(--saffron); flex-shrink:0;}
-.footer-bottom{ text-align:center; border-top:1px solid rgba(212,169,55,0.2); padding-top:24px; font-size:0.82rem; color:#8B87B0; }
-.footer-bottom .om{ color:var(--gold); font-size:1.2rem; }
+/* Gallery */
+.gallery-strip{ margin-top:54px; }
+.gallery-track{ display:flex; gap:14px; overflow-x:auto; padding: 6px 0 14px; }
+.gallery-track::-webkit-scrollbar{ height:5px; }
+.gallery-track::-webkit-scrollbar-thumb{ background: var(--brass); }
+.gallery-item{ flex:0 0 auto; width:200px; height:260px; overflow:hidden; border: 3px solid var(--brass); }
+.gallery-item img{ width:100%; height:100%; object-fit:cover; filter: sepia(0.08); }
 
-/* Search bar */
+/* Search */
 .search-wrap{ margin-bottom:30px; }
 .search-input{
-  width:100%; padding:14px 20px; border-radius:14px; border:1px solid rgba(212,169,55,0.5);
-  background:#fff; font-family:'Mukta'; font-size:0.95rem; color:var(--ink);
+  width:100%; padding:13px 18px; border: 1px solid rgba(184,134,11,0.5);
+  background:var(--parchment-deep); font-family:'Mukta'; font-size:0.93rem; color:var(--ink);
 }
-.search-input:focus{ outline:2px solid var(--saffron); }
+.search-input:focus{ outline:1px solid var(--manuscript-red); }
+.search-input::placeholder{ color: #9C8B6A; }
+
+/* Footer */
+footer{ background: var(--deep); color:#C9B98C; padding: 54px 22px 34px; margin-top:64px; border-top: 6px double var(--brass); }
+.footer-inner{ max-width:1100px; margin:0 auto; }
+.footer-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:32px; margin-bottom:36px; }
+.footer-col h3{ color:var(--brass-light); font-size:1rem; margin-bottom:12px; letter-spacing:0.03em; }
+.footer-col p, .footer-col li{ font-size:0.87rem; line-height:1.75; color:#B3A47F; }
+.footer-col ul{ list-style:none; }
+.footer-col li{ padding-left:14px; position:relative; margin-bottom:4px; }
+.footer-col li::before{ content:"—"; position:absolute; left:0; color:var(--brass); }
+.footer-col a{ color:var(--brass-light); text-decoration:none; }
+.footer-col a:hover{ text-decoration:underline; }
+.footer-schedule{ font-size:0.87rem; margin-bottom:6px; padding-left:14px; position:relative; }
+.footer-schedule::before{ content:"—"; position:absolute; left:0; color:var(--brass); }
+.footer-bottom{ text-align:center; border-top:1px solid rgba(228,197,120,0.2); padding-top:22px; font-size:0.78rem; color:#8A7A5C; }
+.footer-bottom .om{ color: var(--brass-light); font-size:1.1rem; display:block; margin-bottom:8px; }
 
 @media (max-width:640px){
-  .class-tabs{ width:100%; overflow-x:auto; flex-wrap:nowrap; padding-bottom:4px;}
-  .mantra-card{ padding:20px 18px; }
+  .class-tabs{ width:100%; overflow-x:auto; flex-wrap:nowrap; }
+  .mantra-card-head, .mantra-body-inner{ padding-left:18px; padding-right:18px; }
 }
 
 .hidden{ display:none !important; }
@@ -288,33 +235,32 @@ footer{
 </head>
 <body>
 
-<div class="diya-bg"></div>
+<div class="paper-bg"></div>
 
 <header>
   <div class="hero-slides" id="heroSlides"></div>
-  <div class="hero-frame"></div>
-  <div class="hero-content">
-    <span class="om-mark">ॐ</span>
-    <div class="hero-eyebrow">Sri Sathya Sai Institute of Higher Learning</div>
-    <h1>Jignasu</h1>
-    <div class="sub">The Vedam Club — Seeking to Know the Sacred Sound</div>
-    <div class="hero-tagline">
-      A class-wise home for the mantras our tutors teach in preparation for the Dasara Vedam
-      offering at Sai Kulwant Hall and Purna Chandra Hall — text, meaning, and Bhagawan's own
-      words on the glory of Vedic chanting.
-    </div>
-    <div class="hero-divider"></div>
-    <div class="hero-meta">
-      <span class="chip">Sessions begin 14 July 2026</span>
-      <span class="chip">8:55 – 9:10 AM daily</span>
-      <span class="chip">Induction: 7 July 2026 (tentative)</span>
+  <div class="hero-veil"></div>
+  <div class="hero-inner">
+    <div class="hero-frame-border">
+      <span class="om-mark">ॐ</span>
+      <div class="kicker">Vedam Adhyayanam</div>
+      <h1>Jignasu</h1>
+      <div class="sanskrit-name">जिज्ञासु</div>
+      <div class="sub">Seeking to Know the Sacred Sound</div>
+      <div class="desc">A class-wise repository of the mantras studied in preparation for the Dasara Vedam offering — text, meaning, and Bhagawan's own words on the glory of Vedic chanting.</div>
+      <div class="ornament"><span class="line"></span><span class="mark">॥ ஓம் ॥</span><span class="line"></span></div>
+      <div class="hero-meta">
+        <span class="chip">Sessions begin 14 July 2026</span>
+        <span class="chip">8:55 – 9:10 AM daily</span>
+        <span class="chip">Induction 7 July 2026 (tentative)</span>
+      </div>
     </div>
   </div>
 </header>
 
 <nav>
   <div class="nav-inner">
-    <div class="brand"><span class="brand-mark">ॐ</span> Jignasu Vedam Club</div>
+    <div class="brand"><span class="dev">ॐ</span> JIGNASU VEDAM CLUB</div>
     <div class="class-tabs" id="classTabs"></div>
   </div>
 </nav>
@@ -322,21 +268,23 @@ footer{
 <main>
 
   <div class="search-wrap">
-    <input type="text" class="search-input" id="searchBox" placeholder="Search a mantra by name — e.g. Narayana Suktam, Durga Suktam, Laghunyasam…" oninput="handleSearch(this.value)">
+    <input type="text" class="search-input" id="searchBox" placeholder="Search a mantra — Narayana Suktam, Durga Suktam, Laghunyasam..." oninput="handleSearch(this.value)">
   </div>
 
   <div id="classPanels"></div>
 
+  <div class="kshama-box" id="kshamaBox"></div>
+
   <section class="quotes-section">
     <span class="section-label">In Bhagawan's Own Words</span>
-    <h2 class="section-title">Sri Sathya Sai Baba on Vedam Chanting</h2>
-    <p class="section-desc">The Vedas are not merely to be recited — they are to be lived. Bhagawan Sri Sathya Sai Baba, revered as the Veda Purusha by devotees, spoke often of the sanctity, discipline and inner meaning of Vedic chanting.</p>
+    <h2 class="section-title">On the Glory of Vedic Chanting</h2>
+    <p class="section-desc">The Vedas are not merely to be recited — they are to be lived. Bhagawan Sri Sathya Sai Baba spoke often of the sanctity, discipline and inner meaning of Vedic chanting.</p>
     <div class="quote-grid" id="quoteGrid"></div>
   </section>
 
   <section class="gallery-strip">
     <span class="section-label">Divine Darshan</span>
-    <h2 class="section-title">Bhagawan Amidst the Vedam Tradition</h2>
+    <h2 class="section-title">Amidst the Vedam Tradition</h2>
     <div class="gallery-track" id="galleryTrack"></div>
   </section>
 
@@ -347,36 +295,34 @@ footer{
     <div class="footer-grid">
       <div class="footer-col">
         <h3>About Jignasu</h3>
-        <p>Jignasu is the Vedam Club of Sri Sathya Sai Institute of Higher Learning, formed to prepare
-        students of every year — I UG through PG — to chant assigned mantras as part of the Dasara
-        Vedam offering. Welcome to Jignasu Club, 2026–27.</p>
+        <p>Jignasu is the Vedam Club formed to prepare students of every year, I UG through PG, to chant assigned mantras as part of the Dasara Vedam offering. Welcome to Jignasu Club, 2026–27.</p>
       </div>
       <div class="footer-col">
         <h3>Schedule</h3>
-        <div class="footer-schedule"><span class="dot"></span> Induction session — Tue, 7 Jul 2026 (tentative)</div>
-        <div class="footer-schedule"><span class="dot"></span> Sessions begin — Tue, 14 Jul 2026</div>
-        <div class="footer-schedule"><span class="dot"></span> Daily, 8:55 AM – 9:10 AM sharp</div>
+        <div class="footer-schedule">Induction session — Tue, 7 Jul 2026 (tentative)</div>
+        <div class="footer-schedule">Sessions begin — Tue, 14 Jul 2026</div>
+        <div class="footer-schedule">Daily, 8:55 AM to 9:10 AM sharp</div>
         <p style="margin-top:10px;">Order of mantras taught may vary by tutor — completing all allotted mantras within the given classes is what matters.</p>
       </div>
       <div class="footer-col">
         <h3>For Tutors</h3>
         <ul>
-          <li>✓ Check your room & projector connection beforehand</li>
-          <li>✓ Download resources in advance — internet is unavailable at chanting time</li>
-          <li>✓ Save a local copy on the room desktop</li>
-          <li>✓ Prepare thoroughly — confidence matters when teaching</li>
+          <li>Check your room and projector connection beforehand</li>
+          <li>Download resources in advance — internet is unavailable at chanting time</li>
+          <li>Save a local copy on the room desktop</li>
+          <li>Prepare thoroughly — confidence matters when teaching</li>
         </ul>
       </div>
       <div class="footer-col">
         <h3>Resources</h3>
         <p>All class materials, audio and reference PDFs are on the shared drive:</p>
-        <p><a href="https://drive.google.com/drive/folders/1AKAB5WfqeMiLcuSce6FQkmScRurdjtj3" target="_blank" rel="noopener">Open Google Drive Resources →</a></p>
-        <p style="margin-top:14px;">With heartfelt thanks to every tutor for their time and dedication to this sacred effort. 🙏</p>
+        <p><a href="https://drive.google.com/drive/folders/1AKAB5WfqeMiLcuSce6FQkmScRurdjtj3" target="_blank" rel="noopener">Open Drive Resources &rarr;</a></p>
+        <p style="margin-top:14px;">With heartfelt thanks to every tutor for their time and dedication to this sacred effort.</p>
       </div>
     </div>
     <div class="footer-bottom">
-      <span class="om">ॐ</span><br>
-      Sathyam Shivam Sundaram — Jignasu Vedam Club, SSSIHL &copy; 2026
+      <span class="om">ॐ</span>
+      Sathyam Shivam Sundaram — Jignasu Vedam Club &copy; 2026
     </div>
   </div>
 </footer>
@@ -394,10 +340,9 @@ const SAI_IMAGES = [
 
 </script>
 <script>
-// Jignasu Vedam Club — Mantra Data
-// Text compiled from traditional Krishna Yajur Veda / Rig Veda Khila sources
-// (Taittiriya Aranyaka, Taittiriya Samhita, Rig Veda Khila Sukta) as taught in the
-// SSSIHL Vedam tradition. Meanings are traditional renderings for study purposes.
+// Jignasu Vedam Club — Mantra Data (verified edition)
+// Devanagari and IAST transliteration transcribed directly from the tutorial
+// PDFs supplied by the Vedam Club. English renderings are traditional study meanings.
 
 const CLASSES = [
   { id: "iug", label: "I UG", full: "First Year Undergraduates", mantraIds: ["gayatri", "mantrapushpam", "durgasuktam"] },
@@ -412,167 +357,102 @@ const MANTRAS = {
   gayatri: {
     name: "Sarvadevata Gayatri",
     subtitle: "Gayatri Mantras of the Principal Devatas",
-    source: "Taittiriya Aranyaka / Rig Veda — Gayatri Mantra collection",
+    source: "Taittiriya Aranyaka / Rig Veda — Gayatri collection",
     classes: 2,
-    intro: "A garland of Gayatri mantras invoking the major deities — Ganapati, Surya, Vishnu, Shiva, Devi and others — each in the sacred Gayatri metre of 24 syllables, before the principal Savitri Gayatri.",
+    intro: "A garland of Gayatri mantras invoking the major deities, each in the sacred Gayatri metre of twenty-four syllables, culminating in the principal Savitri Gayatri.",
     verses: [
-      {
-        dev: "ॐ भूर्भुवः स्वः\nतत्सवितुर्वरेण्यं\nभर्गो देवस्य धीमहि\nधियो यो नः प्रचोदयात् ॥",
-        translit: "Om bhūr bhuvaḥ svaḥ\ntat savitur vareṇyaṃ\nbhargo devasya dhīmahi\ndhiyo yo naḥ pracodayāt",
-        meaning: "We meditate on that most adorable effulgence of the radiant Sun (Savitṛ), the source of the three worlds. May That illumine and awaken our intellect.",
-      },
-      {
-        dev: "ॐ एकदन्ताय विद्महे\nवक्रतुण्डाय धीमहि\nतन्नो दन्तिः प्रचोदयात् ॥",
-        translit: "Om ekadantāya vidmahe\nvakratuṇḍāya dhīmahi\ntanno dantiḥ pracodayāt",
-        meaning: "We know the One-Tusked Lord (Ganapati); we meditate on He of the curved trunk. May that Tusked One illumine our understanding.",
-      },
-      {
-        dev: "ॐ नारायणाय विद्महे\nवासुदेवाय धीमहि\nतन्नो विष्णुः प्रचोदयात् ॥",
-        translit: "Om nārāyaṇāya vidmahe\nvāsudevāya dhīmahi\ntanno viṣṇuḥ pracodayāt",
-        meaning: "We know Narayana; we meditate on Vasudeva. May that Vishnu illumine our understanding.",
-      },
-      {
-        dev: "ॐ तत्पुरुषाय विद्महे\nमहादेवाय धीमहि\nतन्नो रुद्रः प्रचोदयात् ॥",
-        translit: "Om tatpuruṣāya vidmahe\nmahādevāya dhīmahi\ntanno rudraḥ pracodayāt",
-        meaning: "We know that Supreme Being; we meditate on Mahadeva. May that Rudra illumine our understanding.",
-      },
-      {
-        dev: "ॐ महादेव्यै च विद्महे\nदुर्गायै च धीमहि\nतन्नो देवी प्रचोदयात् ॥",
-        translit: "Om mahādevyai ca vidmahe\ndurgāyai ca dhīmahi\ntanno devī pracodayāt",
-        meaning: "We know the Great Goddess; we meditate on Durga. May that Devi illumine our understanding.",
-      },
+      { dev: "ॐ भूर्भुवः स्वः ।\nतत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि ।\nधियो यो नः प्रचोदयात् ॥", translit: "om bhūrbhuvaḥ svaḥ |\ntatsaviturvareṇyaṃ bhargo devasya dhīmahi |\ndhiyo yo naḥ pracodayāt ||", meaning: "We meditate on the most adorable radiance of Savitṛ, the source of the three worlds. May That illumine our understanding." },
+      { dev: "ॐ एकदन्ताय विद्महे वक्रतुण्डाय धीमहि ।\nतन्नो दन्तिः प्रचोदयात् ॥", translit: "om ekadantāya vidmahe vakratuṇḍāya dhīmahi |\ntanno dantiḥ pracodayāt ||", meaning: "We know the one-tusked Lord; we meditate on He of the curved trunk." },
+      { dev: "ॐ नारायणाय विद्महे वासुदेवाय धीमहि ।\nतन्नो विष्णुः प्रचोदयात् ॥", translit: "om nārāyaṇāya vidmahe vāsudevāya dhīmahi |\ntanno viṣṇuḥ pracodayāt ||", meaning: "We know Narayana; we meditate on Vasudeva." },
+      { dev: "ॐ तत्पुरुषाय विद्महे महादेवाय धीमहि ।\nतन्नो रुद्रः प्रचोदयात् ॥", translit: "om tatpuruṣāya vidmahe mahādevāya dhīmahi |\ntanno rudraḥ pracodayāt ||", meaning: "We know that Supreme Being; we meditate on Mahadeva." },
+      { dev: "ॐ महादेव्यै च विद्महे दुर्गायै च धीमहि ।\nतन्नो देवी प्रचोदयात् ॥", translit: "om mahādevyai ca vidmahe durgāyai ca dhīmahi |\ntanno devī pracodayāt ||", meaning: "We know the Great Goddess; we meditate on Durga." },
     ],
-    note: "Additional Gayatris (Saraswati, Lakshmi, Hayagriva, Dakshinamurti etc.) taught in class follow the same threefold vidmahe–dhīmahi–pracodayāt structure and are available in the shared drive resources.",
+    note: "Further Gayatris (Saraswati, Lakshmi, Hayagriva, Dakshinamurti and others) taught in class follow the same threefold vidmahe – dhīmahi – pracodayāt structure.",
   },
 
   mantrapushpam: {
-    name: "Mantra Pushpam",
-    subtitle: "The 'Flower Offering' of Mantras — Taittiriya Aranyaka",
+    name: "Mantrapushpam",
+    subtitle: "The Flower-Offering of Mantras",
     source: "Taittiriya Aranyaka, Prapathaka 8",
     classes: 4,
-    intro: "Mantra Pushpam is chanted at the conclusion of worship, offering flowers of sacred sound to the Lord. It glorifies Apah (the cosmic waters) as the source of all the worlds, identifying that source with Brahman itself. Bhagawan Sri Sathya Sai Baba has personally chanted this with students during Dasara Vedam processions.",
+    intro: "Chanted at the conclusion of worship, Mantrapushpam offers flowers of sacred sound to the Lord, glorifying Apah, the cosmic waters, as the very abode of all creation. Bhagawan has personally chanted this with students in Swasti style during Dasara Vedam processions.",
     verses: [
-      {
-        dev: "ॐ यो.अपां पुष्पं वेद ।\nपुष्पवान् प्रजावान् पशुमान् भवति ।\nचन्द्रमा वा अपां पुष्पम् ।\nपुष्पवान् प्रजावान् पशुमान् भवति ।\nय एवं वेद ।\nयोऽप्सु आयतनं वेद ।\nआयतनवान् भवति ॥",
-        translit: "Om yo'pāṃ puṣpaṃ veda, puṣpavān prajāvān paśumān bhavati,\ncandramā vā apāṃ puṣpam, puṣpavān prajāvān paśumān bhavati,\nya evaṃ veda, yo'psu āyatanaṃ veda, āyatanavān bhavati.",
-        meaning: "He who knows the flower of the waters becomes possessed of flowers (prosperity), progeny and cattle. Verily, the Moon is the flower of the waters. He who knows the abode in the waters becomes possessed of an abode.",
-      },
-      {
-        dev: "आपो वा अर्कस्य आयतनम् ।\nआयतनवान् भवति ।\nय एवं वेद ।\nयो.अर्कस्य आयतनं वेद ।\nआयतनवान् भवति ॥",
-        translit: "Āpo vā arkasya āyatanam, āyatanavān bhavati,\nya evaṃ veda, yo'rkasya āyatanaṃ veda, āyatanavān bhavati.",
-        meaning: "Verily, the waters are the abode of the Sun (Arka). He who knows this attains an abode. He who knows the abode of the Sun attains an abode.",
-      },
-      {
-        dev: "योऽग्नेरायतनं वेद ।\nआयतनवान् भवति ।\nअग्निर्वा अर्कस्य आयतनम् ।\nआयतनवान् भवति ।\nय एवं वेद ॥",
-        translit: "Yo'gnerāyatanaṃ veda, āyatanavān bhavati,\nagnirvā arkasya āyatanam, āyatanavān bhavati, ya evaṃ veda.",
-        meaning: "He who knows the abode of Agni (fire) attains an abode. Agni indeed is the abode of the Sun. He who knows this attains an abode.",
-      },
-      {
-        dev: "राजाधिराजाय प्रसह्यसाहिने ।\nनमो वयं वैश्रवणाय कुर्महे ।\nस मे कामान् काम कामाय मह्यम् ।\nकामेश्वरो वैश्रवणो ददातु ।\nकुबेराय वैश्रवणाय ।\nमहाराजाय नमः ॥",
-        translit: "Rājādhirājāya prasahya-sāhine, namo vayaṃ vaiśravaṇāya kurmahe,\nsa me kāmān kāma-kāmāya mahyam, kāmeśvaro vaiśravaṇo dadātu,\nkuberāya vaiśravaṇāya, mahārājāya namaḥ.",
-        meaning: "To the King of kings, who overpowers all by force, we offer our salutations — to Vaisravana (Kubera). May that Lord of desires grant me all my desired wishes. Salutations to Kubera, Vaisravana, the Great King.",
-      },
+      { dev: "ॐ योऽपां पुष्पं वेद । पुष्पवान् प्रजावान् पशुमान् भवति ।\nचन्द्रमा वा अपां पुष्पम् । पुष्पवान् प्रजावान् पशुमान् भवति । य एवं वेद ।\nयोऽपामायतनं वेद । आयतनवान् भवति ॥", translit: "om yo'pāṃ puṣpaṃ veda | puṣpavān prajāvān paśumān bhavati |\ncandramā vā apāṃ puṣpam | puṣpavān prajāvān paśumān bhavati | ya evaṃ veda |\nyo'pāmāyatanaṃ veda | āyatanavān bhavati ||", meaning: "He who knows the flower of the waters becomes possessed of flowers, progeny and cattle. The Moon, verily, is the flower of the waters." },
+      { dev: "अग्निर्वा अपामायतनम् । आयतनवान् भवति । योऽग्नेरायतनं वेद । आयतनवान् भवति ।\nआपो वा अग्नेरायतनम् । आयतनवान् भवति । य एवं वेद ।", translit: "agnirvā apāmāyatanam | āyatanavān bhavati | yo'gnerāyatanaṃ veda | āyatanavān bhavati |\nāpo vā agnerāyatanam | āyatanavān bhavati | ya evaṃ veda |", meaning: "Agni is the abode of the waters; he who knows the abode of Agni attains an abode." },
+      { dev: "वायुर्वा अपामायतनम् । आयतनवान् भवति । यो वायोरायतनं वेद । आयतनवान् भवति ।\nआपो वै वायोरायतनम् । आयतनवान् भवति । य एवं वेद ।", translit: "vāyurvā apāmāyatanam | āyatanavān bhavati | yo vāyorāyatanaṃ veda | āyatanavān bhavati |\nāpo vai vāyorāyatanam | āyatanavān bhavati | ya evaṃ veda |", meaning: "Vayu is the abode of the waters; he who knows the abode of Vayu attains an abode." },
+      { dev: "असौ वै तपन्नपामायतनम् । आयतनवान् भवति । चन्द्रमा वा अपामायतनम् । आयतनवान् भवति ।\nनक्षत्राणि वा अपामायतनम् । पर्जन्यो वा अपामायतनम् । संवत्सरो वा अपामायतनम् । य एवं वेद ।\nयोऽप्सु नावं प्रतिष्ठितां वेद । प्रत्येव तिष्ठति ॥", translit: "asau vai tapannapāmāyatanam | āyatanavān bhavati | candramā vā apāmāyatanam | āyatanavān bhavati |\nnakṣatrāṇi vā apāmāyatanam | parjanyo vā apāmāyatanam | saṃvatsaro vā apāmāyatanam | ya evaṃ veda |\nyo'psu nāvaṃ pratiṣṭhitāṃ veda | pratyeva tiṣṭhati ||", meaning: "The Sun, the Moon, the stars, Parjanya, and the year itself are each, in turn, the abode of the waters." },
+      { dev: "ॐ राजाधिराजाय प्रसह्यसाहिने । नमो वयं वैश्रवणाय कुर्महे ।\nस मे कामान्कामकामाय मह्यम् । कामेश्वरो वैश्रवणो ददातु ।\nकुबेराय वैश्रवणाय । महाराजाय नमः ॥", translit: "om rājādhirājāya prasahyasāhine | namo vayaṃ vaiśravaṇāya kurmahe |\nsa me kāmānkāmakāmāya mahyam | kāmeśvaro vaiśravaṇo dadātu |\nkuberāya vaiśravaṇāya | mahārājāya namaḥ ||", meaning: "To the King of kings, who overpowers all, we offer salutations, to Vaishravana. May that Lord of desires grant me all I rightly desire." },
+      { dev: "ॐ शान्तिः शान्तिः शान्तिः ॥", translit: "om śāntiḥ śāntiḥ śāntiḥ ||", meaning: "Om, peace, peace, peace." },
     ],
-    note: "The full Mantra Pushpam continues with the Om Rajadhiraja shanti passages that conclude the ritual offering. Complete text with all sections is in the shared drive resource.",
-    sai: "Swami has chanted Mantra Pushpam together with students in 'Swasti' style — the assembly divided into two groups, alternating verses — during Dasara Vedam processions at Prasanthi Nilayam.",
+    sai: "Bhagawan has chanted Mantrapushpam together with students in Swasti style, the assembly divided into two groups, alternating verses, during Dasara Vedam processions at Prasanthi Nilayam.",
   },
 
   durgasuktam: {
     name: "Durga Suktam",
-    subtitle: "Hymn to Goddess Durga — the Deliverer",
+    subtitle: "Hymn to Goddess Durga, the Deliverer",
     source: "Taittiriya Aranyaka, Prapathaka 10 (Rig Veda Khila)",
     classes: 3,
-    intro: "Durga Suktam invokes the Goddess as Jataveda — the fire that carries us safely across every difficulty — praying for protection from all forms of distress, exactly as her name Durga ('remover of difficulties') suggests.",
+    intro: "Durga Suktam invokes the Goddess as Jataveda, the fire that carries the chanter safely across every difficulty, praying for protection exactly as her name Durga, remover of difficulties, suggests.",
     verses: [
-      {
-        dev: "जातवेदसे सुनवाम सोम-\nमरातीयतो नि दहाति वेदः ।\nस नः पर्षदति दुर्गाणि विश्वा\nनावेव सिन्धुं दुरितात्यग्निः ॥",
-        translit: "Jātavedase sunavāma somam arātīyato ni dahāti vedaḥ,\nsa naḥ parṣad ati durgāṇi viśvā nāveva sindhuṃ duritātyagniḥ.",
-        meaning: "We press the Soma juice for Jataveda; may it burn away the malice of our enemies. May that Agni carry us across all difficulties, as a boat carries one across a river.",
-      },
-      {
-        dev: "तामग्निवर्णां तपसा ज्वलन्तीं\nवैरोचनीं कर्मफलेषु जुष्टाम् ।\nदुर्गां देवीं शरणमहं प्रपद्ये\nसुतरसि तरसे नमः ॥",
-        translit: "Tām agnivarṇāṃ tapasā jvalantīṃ vairocanīṃ karma-phaleṣu juṣṭām,\ndurgāṃ devīṃ śaraṇam ahaṃ prapadye sutarasi tarase namaḥ.",
-        meaning: "I take refuge in that Goddess Durga, radiant like fire, blazing with austerity, who blesses the fruits of action. O Durga, easy to cross by, salutations to Thee, the deliverer.",
-      },
-      {
-        dev: "अग्ने त्वं पारया नव्यो\nअस्मान् स्वस्तिभिरति दुर्गाणि विश्वा ।\nपूश्च पृथ्वी बहुला न उर्वी\nभवा तोकाय तनयाय शंयोः ॥",
-        translit: "Agne tvaṃ pārayā navyo asmān svastibhiḥ ati durgāṇi viśvā,\npūś ca pṛthvī bahulā na urvī bhavā tokāya tanayāya śaṃyoḥ.",
-        meaning: "O Agni, ever to be adored anew, carry us safely with blessings across all difficulties. May the earth be broad and wide for us; bring happiness for our children and descendants.",
-      },
-      {
-        dev: "विश्वानि नो दुर्गहा जातवेदः\nसिन्धुं न नावा दुरितातिपर्षि ।\nअग्ने अत्रिवन्मनसा गृणानो.\nअस्माकं बोध्यविता तनूनाम् ॥",
-        translit: "Viśvāni no durgahā jātavedaḥ sindhuṃ na nāvā duritāti parṣi,\nagne atrivan manasā gṛṇāno asmākaṃ bodhy avitā tanūnām.",
-        meaning: "O Jataveda, destroyer of all difficulties, carry us across evil as a boat across a river. O Agni, praised with the mind as sage Atri praised you, be the protector of our very bodies.",
-      },
+      { dev: "ॐ जातवेदसे सुनवाम सोम मरातीयतो निदहाति वेदः ।\nस नः पर्षदति दुर्गाणि विश्वा नावेव सिन्धुं दुरिताऽत्यग्निः ॥", translit: "om jātavedase sunavāma soma marātīyato nidahāti vedaḥ |\nsa naḥ parṣadati durgāṇi viśvā nāveva sindhuṃ duritā'tyagniḥ ||", meaning: "We press the Soma juice for Jataveda; may he burn away the malice of our enemies. May that Agni carry us across all difficulties, as a boat carries one across a river." },
+      { dev: "तामग्निवर्णां तपसा ज्वलन्तीं वैरोचनीं कर्मफलेषु जुष्टाम् ।\nदुर्गां देवीग्ं शरणमहं प्रपद्ये सुतरसि तरसे नमः ॥", translit: "tāmagnivarṇāṃ tapasā jvalantīṃ vairocanīṃ karmaphaleṣu juṣṭām |\ndurgāṃ devīgṃ śaraṇamahaṃ prapadye sutarasi tarase namaḥ ||", meaning: "I take refuge in that Goddess Durga, radiant like fire, blazing with austerity, who blesses the fruits of action." },
+      { dev: "अग्ने त्वं पारया नव्यो अस्मान्थ्स्वस्तिभिरति दुर्गाणि विश्वा ।\nपूश्च पृथ्वी बहुला न उर्वी भवा तोकाय तनयाय शंयोः ॥", translit: "agne tvaṃ pārayā navyo asmānthsvastibhirati durgāṇi viśvā |\npūśca pṛthvī bahulā na urvī bhavā tokāya tanayāya śaṃyoḥ ||", meaning: "O Agni, ever to be adored anew, carry us with blessings across all difficulties." },
+      { dev: "विश्वानि नो दुर्गहा जातवेदः सिन्धुन्न नावा दुरिताऽतिपर्षि ।\nअग्ने अत्रिवन्मनसा गृणानोऽस्माकं बोध्यविता तनूनाम् ॥", translit: "viśvāni no durgahā jātavedaḥ sindhunna nāvā duritā'tiparṣi |\nagne atrivanmanasā gṛṇāno'smākaṃ bodhyavitā tanūnām ||", meaning: "O Jataveda, destroyer of all our difficulties, carry us across evil as a boat across a river." },
+      { dev: "पृतना जितग्ं सहमानमुग्रमग्निग्ं हुवेम परमात्सधस्थात् ।\nस नः पर्षदति दुर्गाणि विश्वा क्षामद्देवो अति दुरिताऽत्यग्निः ॥", translit: "pṛtanā jitagṃ sahamānamugramagnigṃ huvema paramātsadhasthāt |\nsa naḥ parṣadati durgāṇi viśvā kṣāmaddevo ati duritā'tyagniḥ ||", meaning: "We invoke that fierce Agni, victor over hostile hosts, from His supreme abode." },
+      { dev: "प्रत्नोषिकमीड्यो अध्वरेषु सनाच्च होता नव्यश्च सत्सि ।\nस्वाश्चाग्ने तनुवं पिप्रयस्वास्मभ्यं च सौभगमायजस्व ॥", translit: "pratnoṣikamīḍyo adhvareṣu sanācca hotā navyaśca satsi |\nsvāścāgne tanuvaṃ piprayasvāsmabhyaṃ ca saubhagamāyajasva ||", meaning: "O Agni, ancient and ever adorable in sacred rites, delight in Thine own form and bestow good fortune upon us." },
+      { dev: "गोभिर्जुष्टमयुजो निषिक्तं तवेन्द्र विष्णोरनुसंचरेम ।\nनाकस्य पृष्ठमभि संवसानो वैष्णवीं लोक इह मादयन्ताम् ॥", translit: "gobhirjuṣṭamayujo niṣiktaṃ tavendra viṣṇoranusaṃcarema |\nnākasya pṛṣṭhamabhi saṃvasāno vaiṣṇavīṃ loka iha mādayantām ||", meaning: "May we follow in the path made by Indra and Vishnu. Dwelling upon the summit of heaven, may all rejoice here in the world of Vishnu." },
+      { dev: "ॐ कात्यायनाय विद्महे कन्यकुमारि धीमहि ।\nतन्नो दुर्गिः प्रचोदयात् ॥\nॐ शान्तिः शान्तिः शान्तिः ॥", translit: "om kātyāyanāya vidmahe kanyakumāri dhīmahi |\ntanno durgiḥ pracodayāt ||\nom śāntiḥ śāntiḥ śāntiḥ ||", meaning: "We know Katyayani; we meditate on the ever-youthful Goddess. May that Durga illumine our understanding." },
     ],
-    note: "The complete Durga Suktam has nine ṛks; the remaining verses are covered in the shared drive resource and taught progressively across the allotted classes.",
+  },
+
+  durvasuktam: {
+    name: "Durva Suktam",
+    subtitle: "Hymn to the Sacred Durva Grass",
+    source: "Rig Veda Khila",
+    classes: 1,
+    intro: "A short hymn to the durva grass, used at the feet of Ganapati and in every mangala karya, praised here as boundless and ever-spreading, capable of removing sin and evil dreams.",
+    verses: [
+      { dev: "सहस्रपरमा देवी शतमूला शताङ्कुरा ।\nसर्वग्ं हरतु मे पापं दूर्वा दुस्स्वप्ननाशनी ॥ १ ॥", translit: "sahasraparamā devī śatamūlā śatāṅkurā |\nsarvagṃ haratu me pāpaṃ dūrvā dussvapnanāśanī || 1 ||", meaning: "O Goddess Durva, supreme among thousands, of a hundred roots and a hundred shoots, remove all my sin, thou destroyer of evil dreams." },
+      { dev: "काण्डात्काण्डात् प्ररोहन्ती परुषः परुषः परि ।\nएवानो दूर्वे प्रतनु सहस्रेण शतेन च ॥ २ ॥", translit: "kāṇḍātkāṇḍāt prarohantī paruṣaḥ paruṣaḥ pari |\nevāno dūrve pratanu sahasreṇa śatena ca || 2 ||", meaning: "O Durva, sprouting from every joint, spreading from every node, extend thyself for us a hundredfold and a thousandfold." },
+      { dev: "या शतेन प्रतनोषि सहस्रेण विरोहसि ।\nतस्यास्ते देवीष्टके विधेम हविषा वयम् ॥ ३ ॥", translit: "yā śatena pratanoṣi sahasreṇa virohasi |\ntasyāste devīṣṭake vidhema haviṣā vayam || 3 ||", meaning: "Thou who spreadest a hundredfold and growest a thousandfold, to thee we offer our oblation." },
+      { dev: "अश्वक्रान्ते रथक्रान्ते विष्णुक्रान्ते वसुन्धरा ।\nशिरसा धारयिष्यामि रक्षस्व मां पदेपदे ॥ ४ ॥", translit: "aśvakrānte rathakrānte viṣṇukrānte vasundharā |\nśirasā dhārayiṣyāmi rakṣasva māṃ padepade || 4 ||", meaning: "O Earth, trodden by horse and chariot, trodden by Vishnu's steps, I bear thee upon my head; protect me at every step." },
+      { dev: "ॐ शान्तिः शान्तिः शान्तिः ॥", translit: "om śāntiḥ śāntiḥ śāntiḥ ||", meaning: "Om, peace, peace, peace." },
+    ],
   },
 
   narayanasuktam: {
     name: "Narayana Suktam",
     subtitle: "Hymn to the Supreme Narayana",
-    source: "Taittiriya Aranyaka, Prapathaka 10, Anuvaka 13",
+    source: "Taittiriya Aranyaka, Prapathaka 10",
     classes: 5,
-    intro: "Narayana Suktam declares that Narayana pervades everything, within and beyond the cosmos — the imperishable Purusha who is at once immanent in the heart and transcendent as the whole universe.",
+    intro: "Narayana Suktam declares that Narayana pervades everything, within and beyond the cosmos, the imperishable Purusha at once immanent in the heart and transcendent as the whole universe.",
     verses: [
-      {
-        dev: "सहस्रशीर्षं देवं विश्वाक्षं विश्वशम्भुवम् ।\nविश्वं नारायणं देवम् अक्षरं परमं पदम् ॥",
-        translit: "Sahasra-śīrṣaṃ devaṃ viśvākṣaṃ viśva-śambhuvam,\nviśvaṃ nārāyaṇaṃ devam akṣaraṃ paramaṃ padam.",
-        meaning: "The thousand-headed Lord, with a thousand eyes, source of well-being for all the worlds — that Divine Narayana who is the universe itself, imperishable, the Supreme Abode.",
-      },
-      {
-        dev: "विश्वतः परमान्नित्यं विश्वं नारायणं हरिम् ।\nविश्वमेवेदं पुरुषस्तद्विश्वमुपजीवति ॥",
-        translit: "Viśvataḥ paramān nityaṃ viśvaṃ nārāyaṇaṃ harim,\nviśvam evedaṃ puruṣas tad viśvam upajīvati.",
-        meaning: "Narayana-Hari, eternal and beyond the universe, yet is the universe itself. This whole universe is verily the Purusha, and by Him alone does all creation live.",
-      },
-      {
-        dev: "पतिं विश्वस्यात्मेश्वरं शाश्वतं शिवमच्युतम् ।\nनारायणं महाज्ञेयं विश्वात्मानं परायणम् ॥",
-        translit: "Patiṃ viśvasyātmeśvaraṃ śāśvataṃ śivam acyutam,\nnārāyaṇaṃ mahā-jñeyaṃ viśvātmānaṃ parāyaṇam.",
-        meaning: "The Lord of the universe, ruler of the self, eternal, auspicious, unfallen One — Narayana, the great object of knowledge, the Self of the universe, the final refuge.",
-      },
-      {
-        dev: "नारायणपरो योगी नारायणपरो जगत् ।\nनारायणपरो देवो नारायणपरो गुरुः ॥",
-        translit: "Nārāyaṇa-paro yogī nārāyaṇa-paro jagat,\nnārāyaṇa-paro devo nārāyaṇa-paro guruḥ.",
-        meaning: "Narayana is the highest goal of the yogi; Narayana is the highest reality of the universe; Narayana is the Supreme Deity; Narayana is the Supreme Teacher.",
-      },
-      {
-        dev: "ॐ नारायणाय विद्महे वासुदेवाय धीमहि ।\nतन्नो विष्णुः प्रचोदयात् ॥",
-        translit: "Om nārāyaṇāya vidmahe vāsudevāya dhīmahi, tanno viṣṇuḥ pracodayāt.",
-        meaning: "We know Narayana; we meditate on Vasudeva. May that Vishnu illumine our understanding. (The Narayana Gayatri concludes the sukta.)",
-      },
+      { dev: "ॐ धाता पुरस्ताद्यमुदाजहार । शक्रः प्रविद्वान्प्रदिशश्चतस्रः ।\nतमेवं विद्वानमृत इह भवति । नान्यः पन्था अयनाय विद्यते ॥", translit: "om dhātā purastādyamudājahāra | śakraḥ pravidvānpradiśaścatasraḥ |\ntamevaṃ vidvānamṛta iha bhavati | nānyaḥ panthā ayanāya vidyate ||", meaning: "Knowing this, one becomes immortal here itself; no other path to liberation exists." },
+      { dev: "सहस्रशीर्षं देवं विश्वाक्षं विश्वशम्भुवम् ।\nविश्वं नारायणं देवमक्षरं परमं पदम् ॥", translit: "sahasraśīrṣaṃ devaṃ viśvākṣaṃ viśvaśambhuvam |\nviśvaṃ nārāyaṇaṃ devamakṣaraṃ paramaṃ padam ||", meaning: "The thousand-headed Lord, with a thousand eyes, source of well-being for all the worlds, that Divine Narayana who is the universe itself, imperishable, the Supreme Abode." },
+      { dev: "विश्वतः परमान्नित्यं विश्वं नारायणग्ं हरिम् ।\nविश्वमेवेदं पुरुषस्तद्विश्वमुपजीवति ॥", translit: "viśvataḥ paramānnityaṃ viśvaṃ nārāyaṇagṃ harim |\nviśvamevedaṃ puruṣastadviśvamupajīvati ||", meaning: "Narayana-Hari, eternal and beyond the universe, yet is the universe itself, and by Him alone does all creation live." },
+      { dev: "पतिं विश्वस्यात्मेश्वरग्ं शाश्वतग्ं शिवमच्युतम् ।\nनारायणं महाज्ञेयं विश्वात्मानं परायणम् ॥", translit: "patiṃ viśvasyātmeśvaragṃ śāśvatagṃ śivamacyutam |\nnārāyaṇaṃ mahājñeyaṃ viśvātmānaṃ parāyaṇam ||", meaning: "The Lord of the universe, eternal, auspicious, unfallen, the great object of knowledge, the Self of the universe, the final refuge." },
+      { dev: "नारायणपरो ज्योतिरात्मा नारायणः परः ।\nनारायणपरं ब्रह्म तत्त्वं नारायणः परः ।\nनारायणपरो ध्याता ध्यानं नारायणः परः ।\nयच्च किञ्चिज्जगत्सर्वं दृश्यते श्रूयतेऽपि वा ॥", translit: "nārāyaṇaparo jyotirātmā nārāyaṇaḥ paraḥ |\nnārāyaṇaparaṃ brahma tattvaṃ nārāyaṇaḥ paraḥ |\nnārāyaṇaparo dhyātā dhyānaṃ nārāyaṇaḥ paraḥ |\nyacca kiñcijjagatsarvaṃ dṛśyate śrūyate'pi vā ||", meaning: "Narayana is the supreme light, Self, Brahman, Truth, meditator and meditation. Whatever in this universe is seen or heard —" },
+      { dev: "अन्तर्बहिश्च तत्सर्वं व्याप्य नारायणः स्थितः ।\nअनन्तमव्ययं कविग्ं समुद्रेऽन्तं विश्वशम्भुवम् ॥", translit: "antarbahiśca tatsarvaṃ vyāpya nārāyaṇaḥ sthitaḥ |\nanantamavyayaṃ kavigṃ samudre'ntaṃ viśvaśambhuvam ||", meaning: "— all that, within and without, Narayana pervades and stands, infinite, imperishable, the all-seeing sage." },
+      { dev: "पद्मकोश-प्रतीकाशग्ं हृदयं चाप्यधोमुखम् ।\nअधो निष्ट्या वितस्त्यन्ते नाभ्यामुपरि तिष्ठति ।\nज्वालमालाकुलं भाति विश्वस्यायतनं महत् ॥", translit: "padmakośa-pratīkāśagṃ hṛdayaṃ cāpyadhomukham |\nadho niṣṭyā vitastyante nābhyāmupari tiṣṭhati |\njvālamālākulaṃ bhāti viśvasyāyatanaṃ mahat ||", meaning: "The heart, resembling a lotus bud, faces downward, above the navel, that great abode of the universe shines, encircled with garlands of flame." },
+      { dev: "तस्यान्ते सुषिरग्ं सूक्ष्मं तस्मिन्त्सर्वं प्रतिष्ठितम् ।\nतस्य मध्ये महानग्नि-र्विश्वार्चि-र्विश्वतोमुखः ॥", translit: "tasyānte suṣiragṃ sūkṣmaṃ tasmintsarvaṃ pratiṣṭhitam |\ntasya madhye mahānagni-rviśvārci-rviśvatomukhaḥ ||", meaning: "In its centre is the great fire, of universal radiance, facing every direction." },
+      { dev: "तस्याः शिखाया मध्ये परमात्मा व्यवस्थितः ।\nस ब्रह्म स शिवः स हरिः सेन्द्रः सोऽक्षरः परमः स्वराट् ॥", translit: "tasyāḥ śikhāyā madhye paramātmā vyavasthitaḥ |\nsa brahma sa śivaḥ sa hariḥ sendraḥ so'kṣaraḥ paramaḥ svarāṭ ||", meaning: "In the midst of that flame the Supreme Self abides. He is Brahma, Shiva, Hari, Indra; the imperishable, supreme, self-luminous Sovereign." },
+      { dev: "ॐ नारायणाय विद्महे वासुदेवाय धीमहि ।\nतन्नो विष्णुः प्रचोदयात् ॥\nॐ शान्तिः शान्तिः शान्तिः ॥", translit: "om nārāyaṇāya vidmahe vāsudevāya dhīmahi |\ntanno viṣṇuḥ pracodayāt ||\nom śāntiḥ śāntiḥ śāntiḥ ||", meaning: "We know Narayana; we meditate on Vasudeva. May that Vishnu illumine our understanding." },
     ],
-    note: "Narayana Suktam has fourteen ṛks in total, including the 'antar bahiśca tat sarvam' verse and the concluding shanti. Complete text is provided in the shared drive.",
   },
 
   srisuktam: {
     name: "Sri Suktam — Concluding Portion",
     subtitle: "Phala Shruti of the Hymn to Sri (Lakshmi)",
-    source: "Rig Veda Khila — Sri Suktam, final ṛks",
+    source: "Rig Veda Khila — Sri Suktam",
     classes: 3,
-    intro: "Sri Suktam is the celebrated hymn to Goddess Lakshmi, invoking prosperity, radiance and auspiciousness. The concluding verses (phala shruti) proclaim the fruits of chanting the hymn with devotion.",
+    intro: "Sri Suktam is the celebrated hymn to Goddess Lakshmi, invoking prosperity, radiance and auspiciousness. The concluding phala-shruti verses proclaim the fruits of chanting this hymn with devotion.",
     verses: [
-      {
-        dev: "यः शुचिः प्रयतो भूत्वा जुहुयादाज्यमन्वहम् ।\nसूक्तं पञ्चदशर्चं च श्रीकामः सततं जपेत् ॥",
-        translit: "Yaḥ śuciḥ prayato bhūtvā juhuyād ājyam anvaham,\nsūktaṃ pañcadaśarcaṃ ca śrī-kāmaḥ satataṃ japet.",
-        meaning: "One who, becoming pure and disciplined, offers clarified butter daily and constantly recites this fifteen-verse hymn, desiring prosperity, will attain it.",
-      },
-      {
-        dev: "पद्मानने पद्म ऊरू पद्माक्षी पद्मसम्भवे ।\nत्वं मां भजस्व पद्माक्षी येन सौख्यं लभाम्यहम् ॥",
-        translit: "Padmānane padma-ūrū padmākṣī padma-sambhave,\ntvaṃ māṃ bhajasva padmākṣī yena saukhyaṃ labhāmy aham.",
-        meaning: "O lotus-faced One, lotus-limbed, lotus-eyed, born of the lotus — O lotus-eyed Goddess, favour me, that I may attain happiness.",
-      },
-      {
-        dev: "अश्वदायि गोदायि धनदायि महाधने ।\nधनं मे जुषतां देवि सर्वकामांश्च देहि मे ॥",
-        translit: "Aśvadāyi godāyi dhanadāyi mahā-dhane,\ndhanaṃ me juṣatāṃ devi sarva-kāmāṃś ca dehi me.",
-        meaning: "O Bestower of horses, cattle and wealth, O Goddess of great riches — may wealth delight in me; grant me all my rightful desires.",
-      },
-      {
-        dev: "पुत्रपौत्रं धनं धान्यं हस्त्यश्वादिगवे रथम् ।\nप्रजानां भवसि माता आयुष्मन्तं करोतु मे ॥",
-        translit: "Putra-pautraṃ dhanaṃ dhānyaṃ hasty-aśvādi-gave ratham,\nprajānāṃ bhavasi mātā āyuṣmantaṃ karotu me.",
-        meaning: "Sons and grandsons, wealth and grain, elephants, horses, cattle and chariots — O Mother of all beings, grant me these and a long life.",
-      },
+      { dev: "यः शुचिः प्रयतो भूत्वा जुहुयादाज्यमन्वहम् ।\nसूक्तं पञ्चदशर्चं च श्रीकामः सततं जपेत् ॥", translit: "yaḥ śuciḥ prayato bhūtvā juhuyādājyamanvaham |\nsūktaṃ pañcadaśarcaṃ ca śrīkāmaḥ satataṃ japet ||", meaning: "One who, becoming pure and disciplined, recites this fifteen-verse hymn daily, desiring prosperity, will attain it." },
+      { dev: "पद्मानने पद्म ऊरू पद्माक्षी पद्मसम्भवे ।\nत्वं मां भजस्व पद्माक्षी येन सौख्यं लभाम्यहम् ॥", translit: "padmānane padma ūrū padmākṣī padmasambhave |\ntvaṃ māṃ bhajasva padmākṣī yena saukhyaṃ labhāmyaham ||", meaning: "O lotus-faced, lotus-eyed One, born of the lotus, favour me, that I may attain happiness." },
+      { dev: "अश्वदायि गोदायि धनदायि महाधने ।\nधनं मे जुषतां देवि सर्वकामांश्च देहि मे ॥", translit: "aśvadāyi godāyi dhanadāyi mahādhane |\ndhanaṃ me juṣatāṃ devi sarvakāmāṃśca dehi me ||", meaning: "O bestower of horses, cattle and wealth, may wealth delight in me; grant me all my rightful desires." },
+      { dev: "पुत्रपौत्रं धनं धान्यं हस्त्यश्वादिगवे रथम् ।\nप्रजानां भवसि माता आयुष्मन्तं करोतु मे ॥", translit: "putrapautraṃ dhanaṃ dhānyaṃ hastyaśvādigave ratham |\nprajānāṃ bhavasi mātā āyuṣmantaṃ karotu me ||", meaning: "Sons and grandsons, wealth and grain, O Mother of all beings, grant me these and a long life." },
     ],
-    note: "The main body of Sri Suktam (15 core ṛks glorifying Lakshmi) is covered separately; the concluding phala-shruti verses above form the portion allotted here.",
+    note: "The main body of Sri Suktam (the fifteen core ṛks glorifying Lakshmi) is covered separately; the concluding phala-shruti verses above form the portion allotted here.",
   },
 
   samanasuktam: {
@@ -580,23 +460,11 @@ const MANTRAS = {
     subtitle: "Hymn for Unity and Concord",
     source: "Rig Veda, Mandala 10, Sukta 191",
     classes: 1,
-    intro: "Samana Suktam is the great Vedic prayer for unity — of hearts, minds and purpose — chanted so a community may think, feel and resolve as one, exactly the spirit of a Vedam class itself.",
+    intro: "The great Vedic prayer for unity of hearts, minds and purpose, chanted so a community may think, feel and resolve as one, exactly the spirit of a Vedam class itself.",
     verses: [
-      {
-        dev: "सं गच्छध्वं सं वदध्वं सं वो मनांसि जानताम् ।\nदेवा भागं यथा पूर्वे संजानाना उपासते ॥",
-        translit: "Saṃ gacchadhvaṃ saṃ vadadhvaṃ saṃ vo manāṃsi jānatām,\ndevā bhāgaṃ yathā pūrve saṃjānānā upāsate.",
-        meaning: "Move together, speak together, let your minds be of one accord — just as the ancient gods, united in mind, shared their portion in worship.",
-      },
-      {
-        dev: "समानो मन्त्रः समितिः समानी समानं मनः सह चित्तमेषाम् ।\nसमानं मन्त्रमभि मन्त्रये वः समानेन वो हविषा जुहोमि ॥",
-        translit: "Samāno mantraḥ samitiḥ samānī samānaṃ manaḥ saha cittam eṣām,\nsamānaṃ mantram abhi mantraye vaḥ samānena vo haviṣā juhomi.",
-        meaning: "Common be your prayer, common your assembly, common your mind, your thoughts united. I utter for you a common prayer; I offer for you a common oblation.",
-      },
-      {
-        dev: "समानी व आकूतिः समाना हृदयानि वः ।\nसमानमस्तु वो मनो यथा वः सुसहासति ॥",
-        translit: "Samānī va ākūtiḥ samānā hṛdayāni vaḥ,\nsamānam astu vo mano yathā vaḥ su-sahāsati.",
-        meaning: "Common be your resolve, common your hearts; may your minds be united, so that you may live together in good fellowship.",
-      },
+      { dev: "सं गच्छध्वं सं वदध्वं सं वो मनांसि जानताम् ।\nदेवा भागं यथा पूर्वे संजानाना उपासते ॥", translit: "saṃ gacchadhvaṃ saṃ vadadhvaṃ saṃ vo manāṃsi jānatām |\ndevā bhāgaṃ yathā pūrve saṃjānānā upāsate ||", meaning: "Move together, speak together, let your minds be of one accord, just as the ancient gods, united in mind, shared their portion in worship." },
+      { dev: "समानो मन्त्रः समितिः समानी समानं मनः सह चित्तमेषाम् ।\nसमानं मन्त्रमभि मन्त्रये वः समानेन वो हविषा जुहोमि ॥", translit: "samāno mantraḥ samitiḥ samānī samānaṃ manaḥ saha cittameṣām |\nsamānaṃ mantramabhi mantraye vaḥ samānena vo haviṣā juhomi ||", meaning: "Common be your prayer, assembly and mind, your thoughts united. I offer for you a common oblation." },
+      { dev: "समानी व आकूतिः समाना हृदयानि वः ।\nसमानमस्तु वो मनो यथा वः सुसहासति ॥", translit: "samānī va ākūtiḥ samānā hṛdayāni vaḥ |\nsamānamastu vo mano yathā vaḥ susahāsati ||", meaning: "Common be your resolve, common your hearts, so that you may live together in good fellowship." },
     ],
   },
 
@@ -605,25 +473,12 @@ const MANTRAS = {
     subtitle: "Hymn on the Self",
     source: "Taittiriya Aranyaka, Prapathaka 10",
     classes: 2,
-    intro: "Atma Suktam contemplates the nature of the Self — the inner witness one with all creation — pointing the student inward from ritual toward Self-knowledge, through the famous chariot allegory.",
+    intro: "Atma Suktam contemplates the nature of the Self through the celebrated chariot allegory, pointing the student inward from ritual toward Self-knowledge.",
     verses: [
-      {
-        dev: "आत्मानं रथिनं विद्धि शरीरं रथमेव तु ।\nबुद्धिं तु सारथिं विद्धि मनः प्रग्रहमेव च ॥",
-        translit: "Ātmānaṃ rathinaṃ viddhi śarīraṃ ratham eva tu,\nbuddhiṃ tu sārathiṃ viddhi manaḥ pragraham eva ca.",
-        meaning: "Know the Self as the master of the chariot, the body as merely the chariot. Know the intellect as the charioteer, and the mind as the reins.",
-      },
-      {
-        dev: "इन्द्रियाणि हयानाहुर्विषयांस्तेषु गोचरान् ।\nआत्मेन्द्रियमनोयुक्तं भोक्तेत्याहुर्मनीषिणः ॥",
-        translit: "Indriyāṇi hayān āhur viṣayāṃs teṣu gocarān,\nātmendriya-mano-yuktaṃ bhoktety āhur manīṣiṇaḥ.",
-        meaning: "The senses, they say, are the horses; the objects of the senses, the paths they tread. The Self united with senses and mind — the wise call this the experiencer.",
-      },
-      {
-        dev: "यस्त्वविज्ञानवान् भवत्ययुक्तेन मनसा सदा ।\nतस्येन्द्रियाण्यवश्यानि दुष्टाश्वा इव सारथेः ॥",
-        translit: "Yas tv avijñānavān bhavaty ayuktena manasā sadā,\ntasyendriyāṇy avaśyāni duṣṭāśvā iva sāratheḥ.",
-        meaning: "But he who lacks understanding, whose mind is ever uncontrolled — his senses become unmanageable, like wild horses to a charioteer.",
-      },
+      { dev: "आत्मानं रथिनं विद्धि शरीरं रथमेव तु ।\nबुद्धिं तु सारथिं विद्धि मनः प्रग्रहमेव च ॥", translit: "ātmānaṃ rathinaṃ viddhi śarīraṃ rathameva tu |\nbuddhiṃ tu sārathiṃ viddhi manaḥ pragrahameva ca ||", meaning: "Know the Self as master of the chariot, the body as merely the chariot, the intellect as charioteer, and the mind as the reins." },
+      { dev: "इन्द्रियाणि हयानाहुर्विषयांस्तेषु गोचरान् ।\nआत्मेन्द्रियमनोयुक्तं भोक्तेत्याहुर्मनीषिणः ॥", translit: "indriyāṇi hayānāhurviṣayāṃsteṣu gocarān |\nātmendriyamanoyuktaṃ bhoktetyāhurmanīṣiṇaḥ ||", meaning: "The senses are the horses, their objects the paths they tread. The Self united with senses and mind, the wise call this the experiencer." },
+      { dev: "यस्त्वविज्ञानवान् भवत्ययुक्तेन मनसा सदा ।\nतस्येन्द्रियाण्यवश्यानि दुष्टाश्वा इव सारथेः ॥", translit: "yastvavijñānavān bhavatyayuktena manasā sadā |\ntasyendriyāṇyavaśyāni duṣṭāśvā iva sāratheḥ ||", meaning: "He who lacks understanding, whose mind is ever uncontrolled, his senses become unmanageable, like wild horses to a charioteer." },
     ],
-    note: "These verses correspond to the Katha Upanishad's chariot allegory as taught within the Atma Suktam tradition at SSSIHL. The complete recitation sequence is in the shared drive.",
   },
 
   ganapatyatharva: {
@@ -631,56 +486,30 @@ const MANTRAS = {
     subtitle: "The Atharvashirsha Upanishad of Lord Ganapati",
     source: "Ganapati Atharvashirsha Upanishad",
     classes: 5,
-    intro: "This Upanishad identifies Lord Ganapati directly with Brahman — the creator, sustainer and dissolver of the universe, the Self within all — and is chanted before any undertaking.",
+    intro: "This Upanishad identifies Lord Ganapati directly with Brahman, the creator, sustainer and dissolver of the universe, the Self within all, and is chanted before any undertaking.",
     verses: [
-      {
-        dev: "ॐ नमस्ते गणपतये ।\nत्वमेव प्रत्यक्षं तत्त्वमसि ।\nत्वमेव केवलं कर्तासि ।\nत्वमेव केवलं धर्तासि ।\nत्वमेव केवलं हर्तासि ।\nत्वमेव सर्वं खल्विदं ब्रह्मासि ।\nत्वं साक्षादात्मासि नित्यम् ॥",
-        translit: "Om namaste gaṇapataye, tvam eva pratyakṣaṃ tattvam asi,\ntvam eva kevalaṃ kartāsi, tvam eva kevalaṃ dhartāsi,\ntvam eva kevalaṃ hartāsi, tvam eva sarvaṃ khalv idaṃ brahmāsi,\ntvaṃ sākṣād ātmāsi nityam.",
-        meaning: "Om, salutations to Thee, O Ganapati. Thou alone art the visible reality. Thou alone art the sole doer, sustainer, destroyer. Thou indeed art all this that exists — Brahman itself. Thou art verily, eternally, the very Self.",
-      },
-      {
-        dev: "गणादिं पूर्वमुच्चार्य वर्णादिं तदनन्तरम् ।\nअनुस्वारः परतरः । अर्धेन्दुलसितम् ।\nतारेण ऋद्धम् । एतत्तव मनुस्वरूपम् ॥",
-        translit: "Gaṇādiṃ pūrvam uccārya varṇādiṃ tad-anantaram,\nanusvāraḥ parataraḥ, ardhendu-lasitam,\ntāreṇa ṛddham, etat tava manu-svarūpam.",
-        meaning: "Uttering first 'Gaṇ', then the first letter, followed by the nasal sound, crowned with the crescent — resplendent with the Pranava — this is the very form of Thy sacred mantra.",
-      },
-      {
-        dev: "एकदन्तं चतुर्हस्तं पाशमङ्कुशधारिणम् ।\nरदं च वरदं हस्तैर्बिभ्राणं मूषकध्वजम् ।\nरक्तं लम्बोदरं शूर्पकर्णकं रक्तवाससम् ॥",
-        translit: "Ekadantaṃ catur-hastaṃ pāśam aṅkuśa-dhāriṇam,\nradaṃ ca varadaṃ hastair bibhrāṇaṃ mūṣaka-dhvajam,\nraktaṃ lambodaraṃ śūrpa-karṇakaṃ rakta-vāsasam.",
-        meaning: "One-tusked, four-armed, holding a noose and a goad, bearing His broken tusk and the gesture of boon-giving, with the mouse as His banner — red-hued, large-bellied, winnow-eared, clad in red garments.",
-      },
-      {
-        dev: "यो दुर्वाङ्कुरैर्यजति स वैश्रवणोपमो भवति ।\nयो लाजैर्यजति स यशोवान् भवति स मेधावान् भवति ।\nय एतदाथर्वशीर्षमधीते सोऽहर्निशं जपन्मुक्तिपदमवाप्नोति ॥",
-        translit: "Yo durvāṅkurair yajati sa vaiśravaṇopamo bhavati,\nyo lājair yajati sa yaśovān bhavati sa medhāvān bhavati,\nya etad ātharvaśīrṣam adhīte so'har-niśaṃ japan mukti-padam avāpnoti.",
-        meaning: "He who worships with durva shoots becomes prosperous like Kubera. He who worships with parched grain gains fame and wisdom. He who studies this Atharvashirsha, chanting it day and night, attains the state of liberation.",
-      },
+      { dev: "ॐ भद्रं कर्णेभिः श्रुणुयाम देवाः । भद्रं पश्येमाक्षभिर्यजत्राः ।\nस्थिरैरङ्गैस्तुष्टुवाग्ं सस्तनूभिः । व्यशेम देवहितं यदायुः ।\nस्वस्ति न इन्द्रो वृद्धश्रवाः । स्वस्ति नः पूषा विश्ववेदाः ।\nस्वस्ति नस्तार्क्ष्यो अरिष्टनेमिः । स्वस्ति नो बृहस्पतिर्दधातु ॥\nॐ शान्तिः शान्तिः शान्तिः ॥", translit: "om bhadraṃ karṇebhiḥ śruṇuyāma devāḥ | bhadraṃ paśyemākṣabhiryajatrāḥ |\nsthirairaṅgaistuṣṭuvāgṃ sastanūbhiḥ | vyaśema devahitaṃ yadāyuḥ |\nsvasti na indro vṛddhaśravāḥ | svasti naḥ pūṣā viśvavedāḥ |\nsvasti nastārkṣyo ariṣṭanemiḥ | svasti no bṛhaspatirdadhātu ||\nom śāntiḥ śāntiḥ śāntiḥ ||", meaning: "O gods, may we hear and see what is auspicious. Steady in limb, may we live our allotted years, with the blessings of Indra, Pushan, Tarkshya and Brihaspati." },
+      { dev: "ॐ नमस्ते गणपतये । त्वमेव प्रत्यक्षं तत्त्वमसि ।\nत्वमेव केवलं कर्तासि । त्वमेव केवलं धर्तासि । त्वमेव केवलं हर्तासि ।\nत्वमेव सर्वं खल्विदं ब्रह्मासि । त्वं साक्षादात्माऽसि नित्यम् ।\nऋतं वच्मि । सत्यं वच्मि ॥", translit: "om namaste gaṇapataye | tvameva pratyakṣaṃ tattvamasi |\ntvameva kevalaṃ kartāsi | tvameva kevalaṃ dhartāsi | tvameva kevalaṃ hartāsi |\ntvameva sarvaṃ khalvidaṃ brahmāsi | tvaṃ sākṣādātmā'si nityam |\nṛtaṃ vacmi | satyaṃ vacmi ||", meaning: "Salutations to thee, O Ganapati. Thou alone art the visible reality, the sole doer, sustainer and destroyer. Thou art all this, Brahman itself, the very Self." },
+      { dev: "अव त्वं माम् । अव वक्तारम् । अव श्रोतारम् । अव दातारम् । अव धातारम् ।\nअवानूचानमव शिष्यम् । अव पश्चात्तात् । अव पुरस्तात् ।\nअवोत्तरात्तात् । अव दक्षिणात्तात् । अव चोर्ध्वात्तात् । अवाधरात्तात् ।\nसर्वतो मां पाहि पाहि समन्तात् ॥", translit: "ava tvaṃ mām | ava vaktāram | ava śrotāram | ava dātāram | ava dhātāram |\navānūcānamava śiṣyam | ava paścāttāt | ava purastāt |\navottarāttāt | ava dakṣiṇāttāt | ava cordhvāttāt | avādharāttāt |\nsarvato māṃ pāhi pāhi samantāt ||", meaning: "Protect me, the speaker, listener, giver, supporter, teacher and taught, from every direction." },
+      { dev: "त्वं वाङ्मयस्त्वं चिन्मयः । त्वमानन्दमयस्त्वं ब्रह्ममयः ।\nत्वं सच्चिदानन्दाऽद्वितीयोऽसि । त्वं प्रत्यक्षं ब्रह्मासि ।\nसर्वं जगदिदं त्वत्तो जायते । सर्वं जगदिदं त्वयि लयमेष्यति ।\nत्वं ब्रह्मा त्वं विष्णुस्त्वं रुद्रस्त्वमिन्द्रस्त्वमग्निस्त्वं वायुस्त्वं सूर्यस्त्वं चन्द्रमाः ।\nत्वं ब्रह्म भूर्भुवःस्वरोम् ॥", translit: "tvaṃ vāṅmayastvaṃ cinmayaḥ | tvamānandamayastvaṃ brahmamayaḥ |\ntvaṃ saccidānandā'dvitīyo'si | tvaṃ pratyakṣaṃ brahmāsi |\nsarvaṃ jagadidaṃ tvatto jāyate | sarvaṃ jagadidaṃ tvayi layameṣyati |\ntvaṃ brahmā tvaṃ viṣṇustvaṃ rudrastvamindrastvamagnistvaṃ vāyustvaṃ sūryastvaṃ candramāḥ |\ntvaṃ brahma bhūrbhuvaḥsvarom ||", meaning: "Thou art speech, consciousness, bliss and Brahman itself, the non-dual Existence-Consciousness-Bliss. This universe is born from Thee and dissolves into Thee. Thou art Brahma, Vishnu, Rudra, Indra, Agni, Vayu, Surya and Chandra." },
+      { dev: "गणादिं पूर्वमुच्चार्य वर्णादिं तदनन्तरम् । अनुस्वारः परतरः । अर्धेन्दुलसितम् ।\nतारेण ऋद्धम् । एतत्तव मनुस्वरूपम् ।\nॐ गं गणपतये नमः ॥\nएकदन्ताय विद्महे वक्रतुण्डाय धीमहि । तन्नो दन्तिः प्रचोदयात् ॥", translit: "gaṇādiṃ pūrvamuccārya varṇādiṃ tadanantaram | anusvāraḥ parataraḥ | ardhendulasitam |\ntāreṇa ṛddham | etattava manusvarūpam |\nom gaṃ gaṇapataye namaḥ ||\nekadantāya vidmahe vakratuṇḍāya dhīmahi | tanno dantiḥ pracodayāt ||", meaning: "This is the very form of thy sacred mantra. Om, salutations to Ganapati. We know the one-tusked Lord; we meditate on He of the curved trunk." },
+      { dev: "एकदन्तं चतुर्हस्तं पाशमङ्कुशधारिणम् । रदं च वरदं हस्तैर्बिभ्राणं मूषकध्वजम् ।\nरक्तं लम्बोदरं शूर्पकर्णकं रक्तवाससम् । रक्तगन्धानुलिप्ताङ्गं रक्तपुष्पैः सुपूजितम् ।\nभक्तानुकम्पिनं देवं जगत्कारणमच्युतम् । आविर्भूतं च सृष्टयादौ प्रकृतेः पुरुषात्परम् ।\nएवं ध्यायति यो नित्यं स योगी योगिनां वरः ॥\nनमो व्रातपतये । नमो गणपतये । नमः प्रमथपतये ।\nनमस्तेऽस्तु लम्बोदरायैकदन्ताय विघ्ननाशिने शिवसुताय वरदमूर्तये नमः ।\nएतदथर्वशीर्षं योऽधीते स ब्रह्मभूयाय कल्पते ॥", translit: "ekadantaṃ caturhastaṃ pāśamaṅkuśadhāriṇam | radaṃ ca varadaṃ hastairbibhrāṇaṃ mūṣakadhvajam |\nraktaṃ lambodaraṃ śūrpakarṇakaṃ raktavāsasam | raktagandhānuliptāṅgaṃ raktapuṣpaiḥ supūjitam |\nbhaktānukampinaṃ devaṃ jagatkāraṇamacyutam | āvirbhūtaṃ ca sṛṣṭayādau prakṛteḥ puruṣātparam |\nevaṃ dhyāyati yo nityaṃ sa yogī yogināṃ varaḥ ||\nnamo vrātapataye | namo gaṇapataye | namaḥ pramathapataye |\nnamaste'stu lambodarāyaikadantāya vighnanāśine śivasutāya varadamūrtaye namaḥ |\netadatharvaśīrṣaṃ yo'dhīte sa brahmabhūyāya kalpate ||", meaning: "One-tusked, four-armed, mouse-bannered, red-hued, large-bellied, compassionate to devotees, the imperishable cause of the universe. He who thus meditates daily is the foremost among yogis." },
+      { dev: "स सर्वविघ्नैर्न बाध्यते । स सर्वत्र सुखमेधते । स पञ्चमहापापात् प्रमुच्यते ।\nसायमधीयानो दिवसकृतं पापं नाशयति । प्रातरधीयानो रात्रिकृतं पापं नाशयति ।\nधर्मार्थकाममोक्षं च विन्दति ।\nयो दूर्वाङ्कुरैर्यजति स वैश्रवणोपमो भवति । यो लाजैर्यजति स यशोवान् भवति स मेधावान् भवति ।\nस सर्वविद्भवति स सर्वविद्भवति । य एवं वेद । इत्युपनिषत् ॥\nॐ शान्तिः शान्तिः शान्तिः ॥", translit: "sa sarvavighnairna bādhyate | sa sarvatra sukhamedhate | sa pañcamahāpāpāt pramucyate |\nsāyamadhīyāno divasakṛtaṃ pāpaṃ nāśayati | prātaradhīyāno rātrikṛtaṃ pāpaṃ nāśayati |\ndharmārthakāmamokṣaṃ ca vindati |\nyo dūrvāṅkurairyajati sa vaiśravaṇopamo bhavati | yo lājairyajati sa yaśovān bhavati sa medhāvān bhavati |\nsa sarvavidbhavati sa sarvavidbhavati | ya evaṃ veda | ityupaniṣat ||\nom śāntiḥ śāntiḥ śāntiḥ ||", meaning: "He is freed from all obstacles and the five great sins, and attains righteousness, wealth, desire and liberation. He who worships with durva shoots becomes prosperous like Kubera; with parched grain, he gains fame and wisdom." },
     ],
-    note: "The complete Atharvashirsha (including the well-known dhyana verse and the Vedic Gayatri for Ganapati) is taught across the five allotted classes; full text in the shared drive.",
   },
 
   laghunyasam: {
     name: "Laghunyasam",
-    subtitle: "The Short Nyasa — preparatory prayer for Rudra worship",
+    subtitle: "The Short Nyasa, preparatory to Rudra worship",
     source: "Krishna Yajur Veda, Taittiriya Samhita",
     classes: 5,
-    intro: "Laghunyasam ('short placement/dedication') is chanted before Sri Rudram, invoking purity of body, speech and mind and dedicating every limb of the chanter to the Divine, so worship may be offered with a sanctified instrument — the self.",
+    intro: "Laghunyasam, the short placement, dedicates each faculty of the chanter to the Divine before Sri Rudram is chanted, so that worship may be offered with a sanctified instrument: the self.",
     verses: [
-      {
-        dev: "ॐ अपवित्रः पवित्रो वा सर्वावस्थां गतोऽपि वा ।\nयः स्मरेत् पुण्डरीकाक्षं स बाह्याभ्यन्तरः शुचिः ॥",
-        translit: "Om apavitraḥ pavitro vā sarvāvasthāṃ gato'pi vā,\nyaḥ smaret puṇḍarīkākṣaṃ sa bāhyābhyantaraḥ śuciḥ.",
-        meaning: "Whether impure or pure, or having passed through any condition whatsoever — whoever remembers the lotus-eyed Lord becomes pure, both outwardly and inwardly.",
-      },
-      {
-        dev: "शुक्लाम्बरधरं विष्णुं शशिवर्णं चतुर्भुजम् ।\nप्रसन्नवदनं ध्यायेत् सर्वविघ्नोपशान्तये ॥",
-        translit: "Śuklāmbara-dharaṃ viṣṇuṃ śaśi-varṇaṃ catur-bhujam,\nprasanna-vadanaṃ dhyāyet sarva-vighnopaśāntaye.",
-        meaning: "One should meditate on Vishnu, clad in white, moon-hued, four-armed, of serene countenance, for the removal of all obstacles.",
-      },
-      {
-        dev: "ॐ अग्निर्मे वाचि श्रितः वाग् हृदये ।\nहृदयं मयि अहमम्ऋते अमृतं ब्रह्मणि ॥",
-        translit: "Om agnir me vāci śritaḥ, vāg hṛdaye,\nhṛdayaṃ mayi, aham amṛte, amṛtaṃ brahmaṇi.",
-        meaning: "Agni rests in my speech, speech rests in my heart, my heart rests in me, I rest in the deathless, and the deathless rests in Brahman.",
-      },
+      { dev: "अग्निर्मे वाचि श्रितः । वाग्हृदये । हृदयं मयि । अहममृते । अमृतं ब्रह्मणि ।\nवायुर्मे प्राणे श्रितः । प्राणो हृदये । हृदयं मयि । अहममृते । अमृतं ब्रह्मणि ।\nसूर्यो मे चक्षुषि श्रितः । चक्षुर्हृदये । हृदयं मयि । अहममृते । अमृतं ब्रह्मणि ।", translit: "agnirme vāci śritaḥ | vāghṛdaye | hṛdayaṃ mayi | ahamamṛte | amṛtaṃ brahmaṇi |\nvāyurme prāṇe śritaḥ | prāṇo hṛdaye | hṛdayaṃ mayi | ahamamṛte | amṛtaṃ brahmaṇi |\nsūryo me cakṣuṣi śritaḥ | cakṣurhṛdaye | hṛdayaṃ mayi | ahamamṛte | amṛtaṃ brahmaṇi |", meaning: "Agni rests in my speech, speech in my heart, my heart in me, I in the deathless, the deathless in Brahman. Vayu rests in my breath; Surya in my sight — likewise traced back to Brahman." },
+      { dev: "चन्द्रमा मे मनसि श्रितः । मनो हृदये । हृदयं मयि । अहममृते । अमृतं ब्रह्मणि ।\nदिशो मे श्रोत्रे श्रिताः । श्रोत्रग्ं हृदये । हृदयं मयि । अहममृते । अमृतं ब्रह्मणि ।\nआपो मे रेतसि श्रिताः । रेतो हृदये । हृदयं मयि । अहममृते । अमृतं ब्रह्मणि ।\nपृथिवी मे शरीरे श्रिता । शरीरग्ं हृदये । हृदयं मयि । अहममृते । अमृतं ब्रह्मणि ।", translit: "candramā me manasi śritaḥ | mano hṛdaye | hṛdayaṃ mayi | ahamamṛte | amṛtaṃ brahmaṇi |\ndiśo me śrotre śritāḥ | śrotragṃ hṛdaye | hṛdayaṃ mayi | ahamamṛte | amṛtaṃ brahmaṇi |\nāpo me retasi śritāḥ | reto hṛdaye | hṛdayaṃ mayi | ahamamṛte | amṛtaṃ brahmaṇi |\npṛthivī me śarīre śritā | śarīragṃ hṛdaye | hṛdayaṃ mayi | ahamamṛte | amṛtaṃ brahmaṇi |", meaning: "The Moon rests in my mind, the quarters in my hearing, the waters in my vital seed, the earth in my body, each traced back through the heart to Brahman." },
+      { dev: "ओषधिवनस्पतयो मे लोमसु श्रिताः । लोमानि हृदये । हृदयं मयि । अहममृते । अमृतं ब्रह्मणि ।\nइन्द्रो मे बले श्रितः । बलग्ं हृदये । हृदयं मयि । अहममृते । अमृतं ब्रह्मणि ।\nपर्जन्यो मे मूर्ध्नि श्रितः । मूर्धा हृदये । हृदयं मयि । अहममृते । अमृतं ब्रह्मणि ।\nईशानो मे मन्यौ श्रितः । मन्युर्हृदये । हृदयं मयि । अहममृते । अमृतं ब्रह्मणि ।\nआत्मा म आत्मनि श्रितः । आत्मा हृदये । हृदयं मयि । अहममृते । अमृतं ब्रह्मणि ।", translit: "oṣadhivanaspatayo me lomasu śritāḥ | lomāni hṛdaye | hṛdayaṃ mayi | ahamamṛte | amṛtaṃ brahmaṇi |\nindro me bale śritaḥ | balagṃ hṛdaye | hṛdayaṃ mayi | ahamamṛte | amṛtaṃ brahmaṇi |\nparjanyo me mūrdhni śritaḥ | mūrdhā hṛdaye | hṛdayaṃ mayi | ahamamṛte | amṛtaṃ brahmaṇi |\nīśāno me manyau śritaḥ | manyurhṛdaye | hṛdayaṃ mayi | ahamamṛte | amṛtaṃ brahmaṇi |\nātmā ma ātmani śritaḥ | ātmā hṛdaye | hṛdayaṃ mayi | ahamamṛte | amṛtaṃ brahmaṇi |", meaning: "The herbs rest in my body-hair, Indra in my strength, Parjanya in my head, Ishana in my resolve, and the Self in the Self, each traced back to Brahman." },
+      { dev: "पुनर्म आत्मा पुनरायुरागात् । पुनः प्राणः पुनराकूतमागात् ।\nवैश्वानरो रश्मिभिर्वावृधानः । अन्तस्तिष्ठत्वमृतस्य गोपाः ॥", translit: "punarma ātmā punarāyurāgāt | punaḥ prāṇaḥ punarākūtamāgāt |\nvaiśvānaro raśmibhirvāvṛdhānaḥ | antastiṣṭhatvamṛtasya gopāḥ ||", meaning: "May my self, life-span, breath and resolve return to me. May Vaishvanara, growing with his rays, dwell within as guardian of immortality." },
     ],
-    note: "Laghunyasam includes the karanyasa and anganyasa (dedication of hands and limbs) that precede Sri Rudram. The full sequence is taught over the allotted classes and available complete in the shared drive.",
   },
 
   medhasuktam: {
@@ -688,23 +517,14 @@ const MANTRAS = {
     subtitle: "Hymn for Divine Intellect and Discernment",
     source: "Taittiriya Aranyaka, Prapathaka 4",
     classes: 3,
-    intro: "Medha Suktam is chanted to invoke Medha — the goddess of intellect, memory and discriminative wisdom — a fitting prayer for students seeking clarity of mind for both study and Self-inquiry.",
+    intro: "Medha Suktam invokes Medha, the goddess of intellect, memory and discriminative wisdom, a fitting prayer for students seeking clarity of mind for both study and Self-inquiry.",
     verses: [
-      {
-        dev: "मेधा देवी जुषमाणा न आगात्\nविश्वाची भद्रा सुमनस्यमाना ।\nत्वया जुष्टा जुषमाणा दुरुक्तान्\nबृहद्यशो द्युमतीं वाचमस्मे ॥",
-        translit: "Medhā devī juṣamāṇā na āgāt viśvācī bhadrā sumanasyamānā,\ntvayā juṣṭā juṣamāṇā duruktān bṛhad yaśo dyumatīṃ vācam asme.",
-        meaning: "May Goddess Medha, gracious and auspicious, all-pervading and well-disposed, come to us with favour. Loved by Thee, may we shun harsh words, and may Thou grant us great glory and radiant speech.",
-      },
-      {
-        dev: "मयि मेधां मयि प्रजां मय्यग्निस्तेजो दधातु ।\nमयि मेधां मयि प्रजां मयीन्द्र इन्द्रियं दधातु ।\nमयि मेधां मयि प्रजां मयि सूर्यो भ्राजो दधातु ॥",
-        translit: "Mayi medhāṃ mayi prajāṃ mayy agnis tejo dadhātu,\nmayi medhāṃ mayi prajāṃ mayīndra indriyaṃ dadhātu,\nmayi medhāṃ mayi prajāṃ mayi sūryo bhrājo dadhātu.",
-        meaning: "May Agni bestow intellect, progeny and radiance in me. May Indra bestow intellect, progeny and vital energy in me. May Surya bestow intellect, progeny and brilliance in me.",
-      },
-      {
-        dev: "आ मां मेधा सुरभिर्विश्वरूपा हिरण्यवर्णा जगती जगम्या ।\nऊर्जस्वती पयसा पिन्वमाना सा मां मेधा सुप्रतीका विवेश ॥",
-        translit: "Ā māṃ medhā surabhir viśva-rūpā hiraṇya-varṇā jagatī jagamyā,\nūrjasvatī payasā pinvamānā sā māṃ medhā supratīkā viveśa.",
-        meaning: "May that Medha — fragrant, of universal form, golden-hued, all-pervading, vigorous, swelling with nourishment and of gracious form — enter into me.",
-      },
+      { dev: "ॐ यच्छन्दसा मृषभो विश्वरूपः । छन्दोभ्योऽध्यमृताथ्संबभूव ।\nस मेन्द्रो मेधया स्पृणोतु । अमृतस्य देवधारणो भूयासम् ।\nशरीरं मे विचर्षणम् । जिह्वा मे मधुमत्तमा । कर्णाभ्यां भूरिविश्रुवम् ।\nब्रह्मणः कोशोऽसि मेधया पिहितः । श्रुतं मे गोपाय ॥", translit: "om yacchandasā mṛṣabho viśvarūpaḥ | chandobhyo'dhyamṛtāthsaṃbabhūva |\nsa mendro medhayā spṛṇotu | amṛtasya devadhāraṇo bhūyāsam |\nśarīraṃ me vicarṣaṇam | jihvā me madhumattamā | karṇābhyāṃ bhūriviśruvam |\nbrahmaṇaḥ kośo'si medhayā pihitaḥ | śrutaṃ me gopāya ||", meaning: "May that mighty Indra satisfy me with intellect. May my body be alert, my tongue exceedingly sweet, my ears wide-hearing. Guard what I have heard." },
+      { dev: "मेधादेवी जुषमाणा न आगाद्विश्वाची भद्रा सुमनस्यमाना ।\nत्वया जुष्टा नुदमाना दुरुक्तान् बृहद्वदेम विदथे सुवीराः ॥", translit: "medhādevī juṣamāṇā na āgādviśvācī bhadrā sumanasyamānā |\ntvayā juṣṭā nudamānā duruktān bṛhadvadema vidathe suvīrāḥ ||", meaning: "May Goddess Medha come to us with favour. Loved by Thee, casting away harsh words, may we speak great words in the assembly." },
+      { dev: "त्वया जुष्ट ऋषिर्भवति देवि त्वया ब्रह्माऽऽगतश्री-रुत त्वया ।\nत्वया जुष्टश्चित्रं विन्दते वसु सानो जुषस्व द्रविणो न मेधे ॥", translit: "tvayā juṣṭa ṛṣirbhavati devi tvayā brahmā''gataśrī-ruta tvayā |\ntvayā juṣṭaścitraṃ vindate vasu sāno juṣasva draviṇo na medhe ||", meaning: "By Thy favour one becomes a seer and gains wondrous wealth. O Medha, favour us with true riches." },
+      { dev: "मेधां म इन्द्रो ददातु मेधां देवी सरस्वती ।\nमेधां मे अश्विनावुभा वाधत्तां पुष्करस्रजा ।\nअप्सरासु च या मेधा गन्धर्वेषु च यन्मनः ।\nदैवी मेधा सरस्वती सा मां मेधा सुरभिर्जुषताग्ं स्वाहा ॥", translit: "medhāṃ ma indro dadātu medhāṃ devī sarasvatī |\nmedhāṃ me aśvināvubhā vādhattāṃ puṣkarasrajā |\napsarāsu ca yā medhā gandharveṣu ca yanmanaḥ |\ndaivī medhā sarasvatī sā māṃ medhā surabhirjuṣatāgṃ svāhā ||", meaning: "May Indra and Saraswati grant me intellect. May the twin Ashvins bestow intellect upon me. That divine intellect, fragrant and gracious, may it favour me. Svaha." },
+      { dev: "आमां मेधा सुरभिर्विश्वरूपा हिरण्यवर्णा जगती जगम्या ।\nऊर्जस्वती पयसा पिन्वमाना सा मां मेधा सुप्रतीका जुषन्ताम् ॥\nमयि मेधां मयि प्रजां मय्यग्निस्तेजो दधातु ।\nमयि मेधां मयि प्रजां मयीन्द्र इन्द्रियं दधातु ।\nमयि मेधां मयि प्रजां मयि सूर्यो भ्राजो दधातु ॥", translit: "āmāṃ medhā surabhirviśvarūpā hiraṇyavarṇā jagatī jagamyā |\nūrjasvatī payasā pinvamānā sā māṃ medhā supratīkā juṣantām ||\nmayi medhāṃ mayi prajāṃ mayyagnistejo dadhātu |\nmayi medhāṃ mayi prajāṃ mayīndra indriyaṃ dadhātu |\nmayi medhāṃ mayi prajāṃ mayi sūryo bhrājo dadhātu ||", meaning: "May Agni, Indra and Surya each bestow intellect, progeny, and radiance, vital power and brilliance in me." },
+      { dev: "ॐ हंस हंसाय विद्महे परमहंसाय धीमहि । तन्नो हंसः प्रचोदयात् ॥\nॐ शान्तिः शान्तिः शान्तिः ॥", translit: "om haṃsa haṃsāya vidmahe paramahaṃsāya dhīmahi | tanno haṃsaḥ pracodayāt ||\nom śāntiḥ śāntiḥ śāntiḥ ||", meaning: "We know the Swan, the Self; we meditate on the Supreme Swan. May that Hamsa illumine our understanding." },
     ],
   },
 
@@ -713,120 +533,65 @@ const MANTRAS = {
     subtitle: "Hymn of the Cosmic Being",
     source: "Rig Veda, Mandala 10, Sukta 90",
     classes: 4,
-    intro: "Purusha Suktam is among the most profound hymns of the Rig Veda, describing the Cosmic Purusha whose being pervades the entire universe — past, present and future — and from whom, through the primeval sacrifice, all of creation and the four Vedas emerged.",
+    intro: "Among the most profound hymns of the Rig Veda, describing the Cosmic Purusha whose being pervades past, present and future, from whom, through the primeval sacrifice, all creation and the four Vedas emerged.",
     verses: [
-      {
-        dev: "सहस्रशीर्षा पुरुषः सहस्राक्षः सहस्रपात् ।\nस भूमिं विश्वतो वृत्वा अत्यतिष्ठद्दशाङ्गुलम् ॥",
-        translit: "Sahasra-śīrṣā puruṣaḥ sahasrākṣaḥ sahasra-pāt,\nsa bhūmiṃ viśvato vṛtvā atyatiṣṭhad daśāṅgulam.",
-        meaning: "The Cosmic Purusha has a thousand heads, a thousand eyes, a thousand feet. Pervading the earth on every side, He extended beyond it by ten fingers' breadth.",
-      },
-      {
-        dev: "पुरुष एवेदं सर्वं यद्भूतं यच्च भव्यम् ।\nउतामृतत्वस्येशानो यदन्नेनातिरोहति ॥",
-        translit: "Puruṣa evedaṃ sarvaṃ yad bhūtaṃ yac ca bhavyam,\nutāmṛtatvasyeśāno yad annenātirohati.",
-        meaning: "The Purusha alone is all this — whatever has been and whatever shall be. He is also the Lord of immortality, since He transcends all through this process of manifestation.",
-      },
-      {
-        dev: "एतावानस्य महिमातो ज्यायाँश्च पूरुषः ।\nपादोऽस्य विश्वा भूतानि त्रिपादस्यामृतं दिवि ॥",
-        translit: "Etāvān asya mahimāto jyāyāṃś ca pūruṣaḥ,\npādo'sya viśvā bhūtāni tripād asyāmṛtaṃ divi.",
-        meaning: "Such is His greatness, yet the Purusha is greater still. One quarter of Him is all beings (this manifest universe); three quarters are the immortal in heaven.",
-      },
-      {
-        dev: "चन्द्रमा मनसो जातश्चक्षोः सूर्यो अजायत ।\nमुखादिन्द्रश्चाग्निश्च प्राणाद्वायुरजायत ॥",
-        translit: "Candramā manaso jātaś cakṣoḥ sūryo ajāyata,\nmukhād indraś cāgniś ca prāṇād vāyur ajāyata.",
-        meaning: "The Moon was born from His mind, the Sun was born from His eye. From His mouth came Indra and Agni; from His life-breath, Vayu (the wind) was born.",
-      },
+      { dev: "सहस्रशीर्षा पुरुषः सहस्राक्षः सहस्रपात् ।\nस भूमिं विश्वतो वृत्वा अत्यतिष्ठद्दशाङ्गुलम् ॥", translit: "sahasraśīrṣā puruṣaḥ sahasrākṣaḥ sahasrapāt |\nsa bhūmiṃ viśvato vṛtvā atyatiṣṭhaddaśāṅgulam ||", meaning: "The Cosmic Purusha has a thousand heads, eyes and feet. Pervading the earth, He extended beyond it by ten fingers' breadth." },
+      { dev: "पुरुष एवेदं सर्वं यद्भूतं यच्च भव्यम् ।\nउतामृतत्वस्येशानो यदन्नेनातिरोहति ॥", translit: "puruṣa evedaṃ sarvaṃ yadbhūtaṃ yacca bhavyam |\nutāmṛtatvasyeśāno yadannenātirohati ||", meaning: "The Purusha alone is all this, past and future. He is also the Lord of immortality." },
+      { dev: "एतावानस्य महिमातो ज्यायाँश्च पूरुषः ।\nपादोऽस्य विश्वा भूतानि त्रिपादस्यामृतं दिवि ॥", translit: "etāvānasya mahimāto jyāyāṃśca pūruṣaḥ |\npādo'sya viśvā bhūtāni tripādasyāmṛtaṃ divi ||", meaning: "One quarter of His greatness is all beings; three quarters are the immortal in heaven." },
+      { dev: "चन्द्रमा मनसो जातश्चक्षोः सूर्यो अजायत ।\nमुखादिन्द्रश्चाग्निश्च प्राणाद्वायुरजायत ॥", translit: "candramā manaso jātaścakṣoḥ sūryo ajāyata |\nmukhādindraścāgniśca prāṇādvāyurajāyata ||", meaning: "The Moon was born from His mind, the Sun from His eye, Indra and Agni from His mouth, Vayu from His breath." },
     ],
-    note: "Purusha Suktam has 16 core ṛks plus the Uttara Narayana appendix. This page covers the ṛks emphasised for class chanting; the complete text is in the shared drive resource.",
+    note: "Purusha Suktam has sixteen core ṛks plus the Uttara Narayana appendix. This page covers the ṛks emphasised for class chanting.",
   },
 
   narayanopanishat: {
-    name: "Narayanopanishat",
+    name: "Narayanopanishad",
     subtitle: "The Upanishad of Narayana",
-    source: "Narayana Upanishad (Krishna Yajur Veda)",
+    source: "Narayana Upanishad, Krishna Yajur Veda",
     classes: 3,
-    intro: "Narayanopanishat expounds Narayana as the one Reality from whom Brahma, Shiva, Indra and all the gods take their origin — affirming, in Upanishadic language, the identity of the individual Self with this all-pervading Narayana.",
+    intro: "Narayanopanishad expounds Narayana as the one Reality from whom Brahma, Shiva, Indra and all the gods take their origin, affirming that Narayana alone pervades all that is, within and without.",
     verses: [
-      {
-        dev: "अथ पुरुषो ह वै नारायणोऽकामयत ।\nप्रजाः सृजेयेति ॥",
-        translit: "Atha puruṣo ha vai nārāyaṇo'kāmayata, prajāḥ sṛjeyeti.",
-        meaning: "Then indeed, the Purusha Narayana desired: 'May I create beings.'",
-      },
-      {
-        dev: "नारायणादब्रह्मा जायते । नारायणाद्रुद्रो जायते ।\nनारायणादिन्द्रो जायते । नारायणात् प्रजापतयः प्रजायन्ते ।\nनारायणाद्द्वादशादित्या रुद्रा वसवः सर्वाणि च्छन्दांसि ॥",
-        translit: "Nārāyaṇād brahmā jāyate, nārāyaṇād rudro jāyate,\nnārāyaṇād indro jāyate, nārāyaṇāt prajāpatayaḥ prajāyante,\nnārāyaṇād dvādaśādityā rudrā vasavaḥ sarvāṇi cchandāṃsi.",
-        meaning: "From Narayana, Brahma is born. From Narayana, Rudra is born. From Narayana, Indra is born. From Narayana, the Prajapatis are born. From Narayana come the twelve Adityas, the Rudras, the Vasus, and all the Vedic metres.",
-      },
-      {
-        dev: "यच्च किञ्चिज्जगत्सर्वं दृश्यते श्रूयतेऽपि वा ।\nअन्तर्बहिश्च तत्सर्वं व्याप्य नारायणः स्थितः ॥",
-        translit: "Yac ca kiñcij jagat sarvaṃ dṛśyate śrūyate'pi vā,\nantar bahiś ca tat sarvaṃ vyāpya nārāyaṇaḥ sthitaḥ.",
-        meaning: "Whatsoever in this universe is seen or heard, within and without all that, Narayana stands, pervading it entirely.",
-      },
-      {
-        dev: "ॐ नारायणाय विद्महे वासुदेवाय धीमहि ।\nतन्नो विष्णुः प्रचोदयात् ॥",
-        translit: "Om nārāyaṇāya vidmahe vāsudevāya dhīmahi, tanno viṣṇuḥ pracodayāt.",
-        meaning: "We know Narayana; we meditate on Vasudeva. May that Vishnu illumine our understanding.",
-      },
+      { dev: "ॐ सह नाववतु । सह नौ भुनक्तु । सह वीर्यं करवावहै ।\nतेजस्वि नावधीतमस्तु मा विद्विषावहै ॥\nॐ शान्तिः शान्तिः शान्तिः ॥", translit: "om saha nāvavatu | saha nau bhunaktu | saha vīryaṃ karavāvahai |\ntejasvi nāvadhītamastu mā vidviṣāvahai ||\nom śāntiḥ śāntiḥ śāntiḥ ||", meaning: "May He protect and nourish us both together; may we together acquire strength. May our study be brilliant; may we never hate each other." },
+      { dev: "ॐ अथ पुरुषो ह वै नारायणोऽकामयत प्रजाः सृजेयेति । नारायणात्प्राणो जायते ।\nमनः सर्वेन्द्रियाणि च । खं वायुर्ज्योतिरापः पृथिवी विश्वस्य धारिणी ।\nनारायणाद् ब्रह्मा जायते । नारायणाद् रुद्रो जायते । नारायणादिन्द्रो जायते ।\nनारायणात् प्रजापतयः प्रजायन्ते । नारायणाद् द्वादशादित्या रुद्रा वसवस्सर्वाणि च छन्दांसि ।\nनारायणादेव समुत्पद्यन्ते । नारायणे प्रवर्तन्ते । नारायणे प्रलीयन्ते ॥", translit: "om atha puruṣo ha vai nārāyaṇo'kāmayata prajāḥ sṛjeyeti | nārāyaṇātprāṇo jāyate |\nmanaḥ sarvendriyāṇi ca | khaṃ vāyurjyotirāpaḥ pṛthivī viśvasya dhāriṇī |\nnārāyaṇād brahmā jāyate | nārāyaṇād rudro jāyate | nārāyaṇādindro jāyate |\nnārāyaṇāt prajāpatayaḥ prajāyante | nārāyaṇād dvādaśādityā rudrā vasavassarvāṇi ca chandāṃsi |\nnārāyaṇādeva samutpadyante | nārāyaṇe pravartante | nārāyaṇe pralīyante ||", meaning: "The Purusha Narayana desired: 'May I create beings.' From Narayana arise life-breath, mind, the senses, the elements and the earth. From Narayana, Brahma, Rudra, Indra, the Prajapatis and all the Vedic metres are born. From Narayana alone do all things arise, move, and dissolve." },
+      { dev: "ओम् । अथ नित्यो नारायणः । ब्रह्मा नारायणः । शिवश्च नारायणः । शक्रश्च नारायणः ।\nद्यावापृथिव्यौ च नारायणः । कालश्च नारायणः । दिशश्च नारायणः ।\nऊर्ध्वश्च नारायणः । अधश्च नारायणः । अन्तर्बहिश्च नारायणः ।\nनारायण एवेदग्ं सर्वम् । यद्भूतं यच्च भव्यम् ।\nनिष्कलो निरञ्जनो निर्विकल्पो निराख्यातः शुद्धो देव एको नारायणः । न द्वितीयोऽस्ति कश्चित् ।\nय एवं वेद । स विष्णुरेव भवति स विष्णुरेव भवति ॥", translit: "om | atha nityo nārāyaṇaḥ | brahmā nārāyaṇaḥ | śivaśca nārāyaṇaḥ | śakraśca nārāyaṇaḥ |\ndyāvāpṛthivyau ca nārāyaṇaḥ | kālaśca nārāyaṇaḥ | diśaśca nārāyaṇaḥ |\nūrdhvaśca nārāyaṇaḥ | adhaśca nārāyaṇaḥ | antarbahiśca nārāyaṇaḥ |\nnārāyaṇa evedagṃ sarvam | yadbhūtaṃ yacca bhavyam |\nniṣkalo nirañjano nirvikalpo nirākhyātaḥ śuddho deva eko nārāyaṇaḥ | na dvitīyo'sti kaścit |\nya evaṃ veda | sa viṣṇureva bhavati sa viṣṇureva bhavati ||", meaning: "Narayana alone is eternal. Brahma, Shiva, Indra, heaven and earth, time, the quarters, within and without, all is Narayana. Partless, stainless, pure, the one Deity; there is no second. He who knows this becomes Vishnu indeed." },
     ],
-    note: "The Upanishad continues with the well-known verse on ekam eva advitīyaṃ ('one alone, without a second') and the phala-shruti. Complete text in the shared drive resource.",
   },
 };
 
 const SAI_QUOTES = [
-  {
-    text: "The Vedas are the most ancient among the world's scriptures. They are a vast storehouse of wisdom. They enabled man to have an over-view of the universe.",
-    source: "Sri Sathya Sai Speaks, Vol. 23, Discourse 24 — \"Message of the Vedas\", 3 June 1990",
-    url: "https://saispeaks.sathyasai.org/discourse/message-vedas-0",
-  },
-  {
-    text: "Everything is derived from the Vedas — all knowledge, all the principles of right living, all qualities. The Veda teaches how to achieve purity of heart.",
-    source: "Bhagawan quoting Sage Manu, Sri Sathya Sai Speaks, Vol. 23, Ch. 24",
-    url: "https://srisathyasai.org.uk/spiritual-wing/vedam-chanting/",
-  },
-  {
-    text: "Golden rules of chanting: intonation, rhythm and accuracy are very important. Chanting should be done with sincerity, conviction and devotion. The Vedic letters must be spoken lucidly, not blurred or in a feeble voice.",
-    source: "Bhagawan Sri Sathya Sai Baba, Dasara Discourse, 20 October 1982",
-    url: "https://srisathyasai.org.uk/spiritual-wing/vedam-chanting/",
-  },
-  {
-    text: "Many who chant the Vedas these days have difficulty understanding their purport. When they fully understand the meaning and chant the mantras, they derive greater joy — only then do they experience the full sacredness and potency of the Vedas.",
-    source: "Sri Sathya Sai Speaks, Vol. 22, Discourse 29 — \"Message of the Vedas\", 3 October 1989",
-    url: "https://saispeaks.sathyasai.org/discourse/message-vedas",
-  },
-  {
-    text: "Even if the full meaning of a single mantra is understood, it will be sufficient.",
-    source: "Sri Sathya Sai Speaks, Vol. 22, Discourse 29",
-    url: "https://saispeaks.sathyasai.org/discourse/message-vedas",
-  },
-  {
-    text: "Mere chanting of mantras without knowing their meaning is like a horse carrying a load of sandalwood on its back without experiencing their fragrance.",
-    source: "Bhagawan Sri Sathya Sai Baba, Athi Rudra Maha Yagna discourse, August 2006",
-    url: "https://saieducare.org.sg/about-the-vedas/",
-  },
-  {
-    text: "Those who are fortunate learn and promote the knowledge of the Vedas. Those who know the Vedas but do not chant them are, indeed, unfortunate.",
-    source: "Bhagawan Sri Sathya Sai Baba, Athi Rudra Maha Yagna discourse, August 2006",
-    url: "https://saieducare.org.sg/about-the-vedas/",
-  },
-  {
-    text: "Even if you do not know the meaning of the Vedas, it is enough if you chant them with devotion and fervour.",
-    source: "Bhagawan Sri Sathya Sai Baba, recounted in Sai student experiences",
-    url: "https://www.youtube.com/watch?v=hXYQVEwPDG4",
-  },
+  { text: "The Vedas are the most ancient among the world's scriptures. They are a vast storehouse of wisdom. They enabled man to have an over-view of the universe.", source: "Sri Sathya Sai Speaks, Vol. 23, Discourse 24 — Message of the Vedas, 3 June 1990", url: "https://saispeaks.sathyasai.org/discourse/message-vedas-0" },
+  { text: "Everything is derived from the Vedas — all knowledge, all the principles of right living, all qualities. The Veda teaches how to achieve purity of heart.", source: "Bhagawan quoting Sage Manu, Sri Sathya Sai Speaks, Vol. 23, Ch. 24", url: "https://srisathyasai.org.uk/spiritual-wing/vedam-chanting/" },
+  { text: "Golden rules of chanting: intonation, rhythm and accuracy are very important. Chanting should be done with sincerity, conviction and devotion. The Vedic letters must be spoken lucidly, not blurred or in a feeble voice.", source: "Bhagawan Sri Sathya Sai Baba, Dasara Discourse, 20 October 1982", url: "https://srisathyasai.org.uk/spiritual-wing/vedam-chanting/" },
+  { text: "Many who chant the Vedas these days have difficulty understanding their purport. When they fully understand the meaning and chant the mantras, they derive greater joy — only then do they experience the full sacredness and potency of the Vedas.", source: "Sri Sathya Sai Speaks, Vol. 22, Discourse 29 — Message of the Vedas, 3 October 1989", url: "https://saispeaks.sathyasai.org/discourse/message-vedas" },
+  { text: "Even if the full meaning of a single mantra is understood, it will be sufficient.", source: "Sri Sathya Sai Speaks, Vol. 22, Discourse 29", url: "https://saispeaks.sathyasai.org/discourse/message-vedas" },
+  { text: "Mere chanting of mantras without knowing their meaning is like a horse carrying a load of sandalwood on its back without experiencing their fragrance.", source: "Bhagawan Sri Sathya Sai Baba, Athi Rudra Maha Yagna discourse, August 2006", url: "https://saieducare.org.sg/about-the-vedas/" },
+  { text: "Those who are fortunate learn and promote the knowledge of the Vedas. Those who know the Vedas but do not chant them are, indeed, unfortunate.", source: "Bhagawan Sri Sathya Sai Baba, Athi Rudra Maha Yagna discourse, August 2006", url: "https://saieducare.org.sg/about-the-vedas/" },
+  { text: "Even if you do not know the meaning of the Vedas, it is enough if you chant them with devotion and fervour.", source: "Bhagawan Sri Sathya Sai Baba, recounted in Sai student experiences", url: "https://www.youtube.com/watch?v=hXYQVEwPDG4" },
 ];
+
+const KSHAMA_PRARTHANA = {
+  name: "Kshama Prarthana",
+  subtitle: "A Prayer of Forgiveness, chanted at the close of Vedam practice",
+  verses: [
+    { dev: "यदक्षरपदभ्रष्टं मात्राहीनं तु यद्भवेत् ।\nतत्सर्वं क्षम्यतां देव नारायण नमोऽस्तु ते ॥", translit: "yadakṣarapadabhraṣṭaṃ mātrāhīnaṃ tu yadbhavet |\ntatsarvaṃ kṣamyatāṃ deva nārāyaṇa namo'stu te ||", meaning: "Whatever syllable or word has been mispronounced, whatever measure has fallen short, may all that be forgiven, O Lord Narayana; salutations to Thee." },
+    { dev: "विसर्गबिन्दुमात्राणि पदपादाक्षराणि च ।\nन्यूनानि चातिरिक्तानि क्षमस्व साईश्वर ॥", translit: "visargabindumātrāṇi padapādākṣarāṇi ca |\nnyūnāni cātiriktāni kṣamasva sāīśvara ||", meaning: "Whatever measures or syllables have been deficient or excessive, forgive them, O Sai Ishwara." },
+    { dev: "अपराधसहस्राणि क्रियन्तेऽहर्निशं मया ।\nदासोऽयमिति मां मत्वा क्षमस्व साईश्वर ॥", translit: "aparādhasahasrāṇi kriyante'harniśaṃ mayā |\ndāso'yamiti māṃ matvā kṣamasva sāīśvara ||", meaning: "Countless are the errors I commit day and night; considering me Thy servant, forgive me, O Sai Ishwara." },
+    { dev: "अन्यथा शरणं नास्ति त्वमेव शरणं मम ।\nतस्मात्कारुण्यभावेन रक्ष रक्ष साईश्वर ॥", translit: "anyathā śaraṇaṃ nāsti tvameva śaraṇaṃ mama |\ntasmātkāruṇyabhāvena rakṣa rakṣa sāīśvara ||", meaning: "I have no other refuge; Thou alone art my refuge. Protect me, protect me, O Sai Ishwara." },
+    { dev: "हरिः ॐ तत् सत् श्री साईश्वरार्पणमस्तु ॥", translit: "hariḥ om tat sat śrī sāīśvarārpaṇamastu ||", meaning: "Hari Om Tat Sat, may this be offered at the feet of Sri Sai Ishwara." },
+  ],
+};
 
 const CLUB_INFO = {
   name: "Jignasu",
-  place: "Sri Sathya Sai Institute of Higher Learning",
-  purpose: "Dasara Vedam Chanting — Sai Kulwant Hall & Purna Chandra Hall",
+  purpose: "Dasara Vedam Chanting — Sai Kulwant Hall and Purna Chandra Hall",
   inductionDate: "Tuesday, 7 July 2026 (tentative, subject to permissions)",
   startDate: "Tuesday, 14 July 2026",
-  time: "8:55 AM – 9:10 AM",
+  time: "8:55 AM to 9:10 AM",
   driveLink: "https://drive.google.com/drive/folders/1AKAB5WfqeMiLcuSce6FQkmScRurdjtj3",
 };
 
 </script>
 <script>
-// ---------- Hero slideshow ----------
+// Hero slideshow
 const heroSlides = document.getElementById('heroSlides');
 SAI_IMAGES.forEach((src, i) => {
   const img = document.createElement('img');
@@ -840,9 +605,9 @@ setInterval(() => {
   imgs[heroIdx].classList.remove('active');
   heroIdx = (heroIdx+1) % imgs.length;
   imgs[heroIdx].classList.add('active');
-}, 4200);
+}, 4600);
 
-// ---------- Gallery strip ----------
+// Gallery
 const galleryTrack = document.getElementById('galleryTrack');
 SAI_IMAGES.forEach(src => {
   const div = document.createElement('div');
@@ -853,7 +618,7 @@ SAI_IMAGES.forEach(src => {
   galleryTrack.appendChild(div);
 });
 
-// ---------- Class tabs ----------
+// Class tabs + panels
 const classTabs = document.getElementById('classTabs');
 const classPanels = document.getElementById('classPanels');
 
@@ -903,7 +668,7 @@ function buildMantraCard(mid, m){
     <div class="verse">
       <div class="verse-dev devanagari">${v.dev}</div>
       <div class="verse-translit">${v.translit}</div>
-      <div class="verse-meaning">${v.meaning}</div>
+      <div class="verse-meaning"><span class="lbl">Meaning</span>${v.meaning}</div>
     </div>
   `).join('');
 
@@ -917,35 +682,52 @@ function buildMantraCard(mid, m){
           <span class="tag">${m.source}</span>
         </div>
       </div>
-      <div class="expand-btn">+</div>
+      <div class="expand-mark">+</div>
     </div>
     <div class="mantra-body">
       <div class="mantra-body-inner">
         <div class="mantra-intro">${m.intro}</div>
         ${versesHtml}
         ${m.note ? `<div class="mantra-note"><strong>Note:</strong> ${m.note}</div>` : ''}
-        ${m.sai ? `<div class="mantra-sai">🕉 ${m.sai}</div>` : ''}
-        <div class="mantra-source">Source tradition: ${m.source}. Full chanting resources available on the shared drive.</div>
+        ${m.sai ? `<div class="mantra-sai">${m.sai}</div>` : ''}
+        <div class="mantra-source">Source: ${m.source}. Full chanting resources available on the shared drive.</div>
       </div>
     </div>
   `;
   return card;
 }
 
-// ---------- Quotes ----------
+// Kshama Prarthana box
+const kshamaBox = document.getElementById('kshamaBox');
+kshamaBox.innerHTML = `
+  <div class="ornament"><span class="line" style="background:linear-gradient(90deg,transparent,#E4C578,transparent)"></span><span class="mark" style="color:#E4C578">॥</span><span class="line" style="background:linear-gradient(90deg,transparent,#E4C578,transparent)"></span></div>
+  <h3 style="text-align:center;">${KSHAMA_PRARTHANA.name}</h3>
+  <div class="sub" style="text-align:center;">${KSHAMA_PRARTHANA.subtitle}</div>
+  <div style="max-width:640px;margin:26px auto 0;">
+    ${KSHAMA_PRARTHANA.verses.map(v => `
+      <div class="kshama-verse">
+        <div class="verse-dev devanagari">${v.dev}</div>
+        <div class="verse-translit">${v.translit}</div>
+        <div class="verse-meaning"><span class="lbl">Meaning</span>${v.meaning}</div>
+      </div>
+    `).join('')}
+  </div>
+`;
+
+// Quotes
 const quoteGrid = document.getElementById('quoteGrid');
 SAI_QUOTES.forEach(q => {
   const card = document.createElement('div');
   card.className = 'quote-card';
   card.innerHTML = `
-    <span class="qmark">"</span>
+    <span class="qmark">&ldquo;</span>
     <div class="quote-text">${q.text}</div>
-    <div class="quote-source">— ${q.source}${q.url ? ` &middot; <a href="${q.url}" target="_blank" rel="noopener">reference ↗</a>` : ''}</div>
+    <div class="quote-source">${q.source}${q.url ? ` &middot; <a href="${q.url}" target="_blank" rel="noopener">reference</a>` : ''}</div>
   `;
   quoteGrid.appendChild(card);
 });
 
-// ---------- Search ----------
+// Search
 function handleSearch(query){
   const q = query.trim().toLowerCase();
   document.querySelectorAll('.mantra-card').forEach(card => {
